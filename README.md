@@ -152,7 +152,6 @@ Special thanks to everyone who contributed to the project.
 - Ayush Misra
 - Raunak Tripathi
 - Abhishek Chauhan
-- Yuvraj Singh
 - Jayesh Joshi
 
 ---
