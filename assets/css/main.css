@@ -1221,13 +1221,22 @@
   }
 
   .filter-select {
-    min-block-size: 44px;
-    padding-inline: 0.875rem;
+    appearance: none;
+    -webkit-appearance: none;
+    block-size: 44px;
+    line-height: 42px;
+    padding-block: 0;
+    padding-inline: 1rem 2.25rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border);
     background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B675F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 14px 14px;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    cursor: pointer;
   }
 
   .filter-chips {
@@ -1237,6 +1246,23 @@
     overflow-x: auto;
     max-inline-size: 100%;
     padding-block: 0.125rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  }
+
+  .filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .filter-chips {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
   }
 
   /* Games Hub Panels */

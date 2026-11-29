@@ -58,7 +58,7 @@
       const genreOk = activeGenre === "All" || g.genre.includes(activeGenre);
       if (!genreOk) return false;
       if (!q) return true;
-      const hay = (g.title + " " + g.genre.join(" ") + " " + (g.includes ? g.includes.join(" ") : "")).toLowerCase();
+      const hay = (g.title + " " + g.genre.join(" ") + " " + (g.desc || "") + " " + (g.includes ? g.includes.join(" ") : "")).toLowerCase();
       return hay.includes(q);
     });
 

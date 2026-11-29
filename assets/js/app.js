@@ -230,8 +230,12 @@
     const topLeft = isBundle ? game.bundleCount + " GAMES" : (game.genre[0] || game.category).toUpperCase();
     const perTitle = isBundle ? (game.bundleCount > 5 ? 150 : Math.round(600 / game.bundleCount)) : null;
 
+    const descHtml = game.desc
+      ? '<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">' + escapeHtml(game.desc) + "</p>"
+      : "";
+
     const includesHtml = isBundle && game.includes
-      ? '<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">' +
+      ? '<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> ' +
         game.includes.map(escapeHtml).join(" · ") +
         "</p>"
       : "";
@@ -250,6 +254,7 @@
       "</div>" +
       '<div class="stack-sm" style="flex:1;">' +
       '<h2 class="card-title">' + escapeHtml(game.title) + "</h2>" +
+      descHtml +
       includesHtml +
       priceLineHtml +
       '<div class="card-meta mt-auto" style="padding-block-start:0.375rem;">' +
