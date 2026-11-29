@@ -1,8 +1,5 @@
-/* VITB Games — Curated Campus Catalogue (134 entries) */
 window.VITB_WHATSAPP = "919876543210";
-
 window.VITB_COVER_PALETTE=[{bg:"#D8CFC2",fg:"#121210"},{bg:"#CBB0A1",fg:"#121210"},{bg:"#BFC5B7",fg:"#121210"},{bg:"#B8BCC0",fg:"#121210"},{bg:"#D9C9A8",fg:"#121210"},{bg:"#322E29",fg:"#F3F0E8"},{bg:"#2C342B",fg:"#F3F0E8"},{bg:"#352E32",fg:"#F3F0E8"},{bg:"#463B30",fg:"#F3F0E8"},{bg:"#242628",fg:"#F3F0E8"}];
-
 window.VITB_HASH_COVER = function (title) {
   let h = 2166136261;
   for (let i = 0; i < title.length; i++) {
@@ -11,15 +8,11 @@ window.VITB_HASH_COVER = function (title) {
   }
   return window.VITB_COVER_PALETTE[(h >>> 0) % window.VITB_COVER_PALETTE.length];
 };
-
 window.VITB_WA_URL = function (title) {
   return "https://wa.me/" + window.VITB_WHATSAPP + "?text=" + encodeURIComponent("Hi, I'd like to order " + title);
 };
-
 const [A,V,R,O,S,F,T,M,P,H,E,C,U,N,K,Z,G,L,D,I,Y,W]=["Action","Adventure","RPG","Open World","Shooter","Fighting","Strategy","Simulation","Sports","Horror","Stealth","Racing","Survival","Metroidvania","Roguelike","Puzzle","Programming","Platformer","Indie","Casual","Co-op","Narrative"];
-// [id, title, category, genre[], year, desc, bundleCount?, includes[]?]
 window.VITB_GAMES = [
-  /* PS EXCLUSIVES (17) */
 ["ps-01","EA Sports UFC 2","s",[F,P],2016,"Knockout-focused MMA with deep career and custom fighters."],
 ["ps-02","EA Sports UFC 3","s",[F,P],2018,"Fluid striking and G.O.A.T. career mode inside the Octagon."],
 ["ps-03","EA Sports UFC 4","s",[F,P],2020,"Backyard brawls, Kumite arenas, and streamlined grappling."],
@@ -37,8 +30,7 @@ window.VITB_GAMES = [
 ["ps-15","Uncharted 3: Drake's Deception","s",[A,V],2011,"Desert survival and the lost city of Ubar."],
 ["ps-16","Uncharted: The Nathan Drake Collection","s",[A,V],2015,"All three classic Nathan Drake adventures in one pack.",3,["Uncharted: Drake's Fortune","Uncharted 2: Among Thieves","Uncharted 3: Drake's Deception"]],
 ["ps-17","Bloodborne","s",[A,R],2015,"Gothic trick-weapon combat through cursed Yharnam."],
-
-  /* LATEST (25) */
+["ps-18","Uncharted: Legacy of Thieves Collection","s",[A,V],2022,"Uncharted 4: A Thief's End and The Lost Legacy remastered for PC.",2,["Uncharted 4: A Thief's End","Uncharted: The Lost Legacy"]],
 ["l-01","Forza Horizon 6","l",[C,O],2026,"Next-gen open-world Horizon Festival racing."],
 ["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth."],
 ["l-03","007 First Light","l",[A,E],2026,"James Bond origin story with espionage and gadgets."],
@@ -64,8 +56,6 @@ window.VITB_GAMES = [
 ["l-23","Phantom Blade Zero","l",[A,R],2026,"High-speed kung-fu punk action-RPG."],
 ["l-24","Metal Gear Solid Master Collection Vol. 2","l",[E,A],2026,"Classic stealth-action entries remastered for modern PCs."],
 ["l-25","EA Sports FC 27","l",[P],2026,"Latest 2026–27 football rosters, tactics, and Career."],
-
-  /* POPULAR (32) */
 ["p-01","Dark Souls","p",[A,R],2018,"The punishing dark-fantasy classic that defined a genre."],
 ["p-02","Hogwarts Legacy","p",[R,O],2023,"Explore 1800s Hogwarts, cast spells, and brew potions."],
 ["p-03","Baldur's Gate 3","p",[R,T],2023,"Deep D&D turn-based RPG with branching story choices."],
@@ -109,8 +99,37 @@ window.VITB_GAMES = [
 ["p-41","Far Cry 5","p",[S,O],2018,"Liberate Hope County, Montana from Eden’s Gate."],
 ["p-42","Far Cry New Dawn","p",[S,O],2019,"Post-nuclear Hope County sequel with makeshift weapons."],
 ["p-43","Far Cry 6","p",[S,O],2021,"Guerrilla warfare across tropical Yara."],
-
-  /* CASUAL & INDIE (14) */
+["p-44","The Blood of Dawnwalker","p",[A,R],2026,"Dark-fantasy vampire action-RPG from ex-Witcher 3 directors."],
+["p-45","Mortal Kombat 11","p",[F,A],2019,"Brutal time-bending MK story and customizable fighter roster."],
+["p-46","Tekken 3","p",[F,A],1998,"Arcade 3D fighter classic with Jin Kazama’s debut."],
+["p-47","Tekken 5","p",[F,A],2005,"Fast Iron Fist tournament action with Devil Within mode."],
+["p-48","Tekken 6","p",[F,A],2009,"Rage system, Scenario Campaign, and destructible stages."],
+["p-49","Tekken Tag Tournament 2","p",[F,A],2012,"50+ fighters with 2v2 tag-team combos."],
+["p-50","Tekken 7","p",[F,A],2017,"Mishima saga climax with Rage Arts and guest fighters."],
+["p-51","Tekken 8","p",[F,A],2024,"Aggressive Heat-system 3D fighter on Unreal Engine 5."],
+["p-52","Street Fighter 30th Anniversary Collection","p",[F,A],2018,"12 arcade classics from SF1 through Street Fighter III."],
+["p-53","Ultra Street Fighter IV","p",[F,A],2014,"44 fighters and classic Focus Attack mechanics."],
+["p-54","Street Fighter V: Champion Edition","p",[F,A],2020,"40 fighters, V-Triggers, and Arcade modes."],
+["p-55","Street Fighter 6","p",[F,A],2023,"Drive System, World Tour story, and modern controls."],
+["p-56","Call of Duty","p",[S,A],2003,"Original WWII squad shooter across Normandy and Stalingrad."],
+["p-57","Call of Duty 2","p",[S,A],2005,"WWII campaigns across Russia, North Africa, and D-Day."],
+["p-58","Call of Duty 4: Modern Warfare","p",[S,A],2007,"Iconic SAS and USMC modern combat campaign."],
+["p-59","Call of Duty: World at War","p",[S,A],2008,"Pacific and Eastern Front WWII plus original Zombies."],
+["p-60","Call of Duty: Modern Warfare 2","p",[S,A],2009,"Task Force 141 global thriller and Spec Ops."],
+["p-61","Call of Duty: Black Ops","p",[S,A],2010,"Cold War covert ops starring Alex Mason."],
+["p-62","Call of Duty: Modern Warfare 3","p",[S,A],2011,"Global finale to the original Modern Warfare trilogy."],
+["p-63","Call of Duty: Black Ops II","p",[S,A],2012,"1980s and 2025 branching Cold War campaign."],
+["p-64","Call of Duty: Ghosts","p",[S,A],2013,"Post-collapse stealth and squad warfare with Riley."],
+["p-65","Call of Duty: Advanced Warfare","p",[S,A],2014,"Exo-suit sci-fi campaign starring Atlas Corporation."],
+["p-66","Call of Duty: Black Ops III","p",[S,A],2015,"Cybernetic co-op campaign and Zombies Chronicles."],
+["p-67","Call of Duty: Infinite Warfare","p",[S,A],2016,"Solar-system sci-fi warfare and Jackal dogfights."],
+["p-68","Call of Duty: WWII","p",[S,A],2017,"Boots-on-the-ground Normandy to the Rhine."],
+["p-69","Call of Duty: Modern Warfare (2019)","p",[S,A],2019,"Gritty tactical reboot with Captain Price."],
+["p-70","Call of Duty: Black Ops Cold War","p",[S,A],2020,"1981 CIA espionage and twist-filled campaign."],
+["p-71","Call of Duty: Vanguard","p",[S,A],2021,"Four-front WWII origins of special forces."],
+["p-72","Call of Duty: Modern Warfare II (2022)","p",[S,A],2022,"Task Force 141 cartel and Al-Qatala operations."],
+["p-73","Call of Duty: Modern Warfare III (2023)","p",[S,A],2023,"Open-combat missions pursuing Vladimir Makarov."],
+["p-74","Call of Duty: Black Ops 6","p",[S,A],2024,"1991 Gulf War spy thriller with omnimovement."],
 ["i-01","5D Chess","i",[T,Z],2020,"Chess with multiverse time travel and parallel boards."],
 ["i-02","Blasphemous","i",[N,A],2019,"Brutal pixel-art Metroidvania soaked in dark folklore."],
 ["i-03","Dead Cells","i",[K,N],2018,"Fast roguevania combat with dozens of weapon builds."],
@@ -125,8 +144,6 @@ window.VITB_GAMES = [
 ["i-12","Blasphemous 2","i",[N,A],2023,"Three distinct weapons and deeper Metroidvania exploration."],
 ["i-13","Hollow Knight","i",[N,A],2017,"Hand-drawn underground kingdom full of bosses and secrets."],
 ["i-14","Hollow Knight: Silksong","i",[N,A],2025,"Hornet’s acrobatic ascent through a haunted kingdom."],
-
-  /* BUNDLES (33) */
 ["b-01","Grand Theft Auto Series","b",[O,A],2023,"Five iconic GTA crime sandboxes from Liberty City to Los Santos.",5,["GTA III","Vice City","San Andreas","GTA IV","GTA V"]],
 ["b-02","Spider-Man Trilogy","b",[A,O],2025,"Web-swinging trilogy starring Peter Parker and Miles Morales.",3,["Spider-Man Remastered","Miles Morales","Spider-Man 2"]],
 ["b-03","COD Modern Warfare Trilogy","b",[S,A],2023,"Complete Modern Warfare campaign trilogy.",3,["Modern Warfare","Modern Warfare 2","Modern Warfare 3"]],
@@ -161,8 +178,12 @@ window.VITB_GAMES = [
 ["b-32","UFC Bundle","b",[F,P],2020,"UFC 2, 3, and 4 packed for hostel fight nights.",3,["EA Sports UFC 2","EA Sports UFC 3","EA Sports UFC 4"]],
 ["b-33","Uncharted: The Nathan Drake Collection","b",[A,V],2015,"All three classic Nathan Drake adventures in one pack.",3,["Uncharted: Drake's Fortune","Uncharted 2: Among Thieves","Uncharted 3: Drake's Deception"]],
 ["b-34","God of War: Greek Collection","b",[A,V],2010,"Classic Greek-era Kratos saga packed for PC.",5,["God of War (2005)","God of War II","Chains of Olympus","God of War III","Ghost of Sparta"]],
-["b-35","Far Cry Complete Bundle","b",[S,O],2021,"All nine PC Far Cry campaigns from the original to Far Cry 6.",9,["Far Cry 1 & 2","Far Cry 3 + Blood Dragon","Far Cry 4","Primal","Far Cry 5","New Dawn","Far Cry 6"]]
+["b-35","Far Cry Complete Bundle","b",[S,O],2021,"All nine PC Far Cry campaigns from the original to Far Cry 6.",9,["Far Cry 1 & 2","Far Cry 3 + Blood Dragon","Far Cry 4","Primal","Far Cry 5","New Dawn","Far Cry 6"]],
+["b-36","Tekken Complete Bundle","b",[F,A],2024,"Every mainline Tekken fighter from Tekken 1 through Tekken 8.",8,["Tekken 1–5","Tekken 6","Tag Tournament 2","Tekken 7","Tekken 8"]],
+["b-37","Street Fighter Complete Bundle","b",[F,A],2023,"From arcade roots to Street Fighter 6 in one pack.",4,["30th Anniversary Collection","Ultra SF IV","SFV Champion Edition","Street Fighter 6"]],
+["b-38","Call of Duty Complete Bundle","b",[S,A],2024,"All 19 mainline PC Call of Duty campaigns from 2003 to Black Ops 6.",19,["CoD 1 & 2","MW Trilogy","World at War","Black Ops 1–6","WWII","MW Reboot Trilogy"]],
+["b-39","Uncharted: Legacy of Thieves Collection","b",[A,V],2022,"Uncharted 4: A Thief's End and The Lost Legacy remastered for PC.",2,["Uncharted 4: A Thief's End","Uncharted: The Lost Legacy"]]
 ].map((g) => ({
   id: g[0], title: g[1], category: ({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]], genre: g[3], year: g[4], status: "ready", desc: g[5],
-  ...(g[6] ? { bundleCount: g[6], includes: g[7] } : {})
+...(g[6] ? { bundleCount: g[6], includes: g[7] } : {})
 }));
