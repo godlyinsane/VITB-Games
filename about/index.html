@@ -14,7 +14,7 @@
   <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <style>html{background:#F3F0E8;color:#121210}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0E0E0D;color:#F3F0E8}}html[data-theme="dark"]{background:#0E0E0D;color:#F3F0E8}</style>
   <script>!function(){try{var t=localStorage.getItem("vitb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
-  <link rel="stylesheet" href="/assets/css/main.css?v=9">
+  <link rel="stylesheet" href="/assets/css/main.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,17 +42,48 @@
   <main id="main">
     <section class="section" style="padding-block:clamp(3rem,8vw,6.5rem);">
       <div class="container stack-lg">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
-          <span class="chip" style="border-color:var(--accent);color:var(--accent);">v2.0</span>
-          <p class="eyebrow">A personal note · Reimagined edition</p>
-        </div>
-        <blockquote style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.875rem,4.5vw,3.5rem);line-height:1.12;letter-spacing:-0.02em;max-inline-size:28ch;">
-          “I started keeping an offline drive in my hostel room because watching a 90 GB download stall at 11 PM on campus Wi-Fi got old fast.”
-        </blockquote>
+        <div class="about-hero-grid">
+          <div class="stack-md">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              <span class="chip" style="border-color:var(--accent);color:var(--accent);">v2.0</span>
+              <p class="eyebrow">A personal note · Reimagined edition</p>
+            </div>
+            <blockquote style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.875rem,4.5vw,3.5rem);line-height:1.12;letter-spacing:-0.02em;max-inline-size:28ch;">
+              “I started keeping an offline drive in my hostel room because watching a 90 GB download stall at 11 PM on campus Wi-Fi got old fast.”
+            </blockquote>
+            <p>VITB Games is a one-person campus project run by <strong>NooblyxMad</strong> at VIT Bhopal. Every title in the catalogue is tested locally on student laptops before it’s listed, so you don’t waste an evening troubleshooting broken installs.</p>
+            <p>There are no automated bots, no storefront fees, and no corporate tone—just a clean index of games ready to copy onto your drive.</p>
+          </div>
 
-        <div class="stack-md" style="margin-block-start:1rem;">
-          <p>VITB Games is a one-person campus project run by <strong>NooblyxMad</strong> at VIT Bhopal. Every title in the catalogue is tested locally on student laptops before it’s listed, so you don’t waste an evening troubleshooting broken installs.</p>
-          <p>There are no automated bots, no storefront fees, and no corporate tone—just a clean index of games ready to copy onto your drive.</p>
+          <figure style="display:grid;place-items:center;" aria-label="Geometric illustration of a laptop with stalled Wi-Fi switched to a fast local SSD">
+            <svg viewBox="0 0 360 300" width="360" height="300" style="width:100%;height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Subtle grid lines -->
+              <path d="M24 60h312M24 240h312" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+              <!-- Broken Wi-Fi signal arcs -->
+              <path d="M150 62a42 42 0 0 1 60 0" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+              <path d="M162 76a26 26 0 0 1 36 0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="180" cy="90" r="3" fill="#E8441C"/>
+              <path d="M166 50l28 28M194 50l-28 28" stroke="#E8441C" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Stalled Wi-Fi pill -->
+              <rect x="92" y="106" width="176" height="22" rx="11" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+              <text x="180" y="121" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.08em">WI-FI · 200 KB/S STALLED</text>
+              <!-- Geometric Laptop -->
+              <rect x="84" y="142" width="192" height="104" rx="10" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+              <rect x="96" y="154" width="168" height="80" rx="5" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+              <!-- Progress bar inside laptop -->
+              <rect x="114" y="186" width="132" height="8" rx="4" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+              <rect x="114" y="186" width="112" height="8" rx="4" fill="#8C9A84"/>
+              <text x="114" y="176" fill="currentColor" fill-opacity="0.85" font-family="ui-monospace, monospace" font-size="10">SSD TRANSFER</text>
+              <text x="246" y="176" text-anchor="end" fill="#8C9A84" font-family="ui-monospace, monospace" font-size="10">USB 3.2</text>
+              <!-- Laptop base -->
+              <path d="M62 246h236l-10 12H72l-10-12z" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- External SSD module + cable -->
+              <path d="M276 212h24a8 8 0 0 1 8 8v34" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="284" y="254" width="48" height="24" rx="6" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.5"/>
+              <circle cx="296" cy="266" r="3" fill="#8C9A84"/>
+              <text x="316" y="269" text-anchor="middle" fill="currentColor" fill-opacity="0.7" font-family="ui-monospace, monospace" font-size="9">SSD</text>
+            </svg>
+          </figure>
         </div>
 
         <div class="bento-tile" style="min-block-size:auto;gap:1rem;">
@@ -64,14 +95,47 @@
           <p style="color:var(--text-muted);">Version 2.0 is a thank-you to everyone on campus who ordered a game, lent a spare SSD, reported a missing DLL, or told a roommate about this site. What started as a quick list now holds 170 curated entries across 39 bundles and 5 collections, instant keyboard search, and a lighter build that loads fast even on weak hostel signal.</p>
         </div>
 
-        <div style="border-block-start:1px solid var(--border);padding-block-start:2rem;" class="stack-md">
-          <p class="eyebrow">Authenticity &amp; Files</p>
-          <p>Every game in the archive uses clean, original files pulled directly from Steam or the official game servers—never sketchy third-party repacks—and is genuinely activated through legal, legitimate methods so your saves, updates, and system stay safe.</p>
+        <div style="border-block-start:1px solid var(--border);padding-block-start:2rem;" class="about-hero-grid">
+          <div class="stack-md">
+            <p class="eyebrow">Authenticity &amp; Files</p>
+            <p>Every game in the archive uses clean, original files pulled directly from Steam or the official game servers—never sketchy third-party repacks—and is genuinely activated through legal, legitimate methods so your saves, updates, and system stay safe.</p>
+          </div>
+          <figure style="display:grid;place-items:center;" aria-label="Authenticity seal for verified official game files">
+            <svg viewBox="0 0 240 200" width="240" height="200" style="width:100%;max-inline-size:240px;height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Concentric seal rings -->
+              <circle cx="120" cy="100" r="78" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 5"/>
+              <circle cx="120" cy="100" r="64" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5"/>
+              <!-- Authenticity Shield & Check -->
+              <path d="M120 56l32 13v26c0 23-13 40-32 49-19-9-32-26-32-49V69l32-13z" stroke="#8C9A84" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M107 100l9 9 18-19" stroke="#8C9A84" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Ribbon / Star accent -->
+              <circle cx="120" cy="36" r="2.5" fill="#E8441C"/>
+              <text x="120" y="182" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.12em">OFFICIAL · VERIFIED</text>
+            </svg>
+          </figure>
         </div>
 
-        <div style="border-block-start:1px solid var(--border);padding-block-start:2rem;" class="stack-md">
-          <p class="eyebrow">Contributors</p>
-          <p style="color:var(--text-muted);">Thanks to the hostel block testers, SSD donors, and friends who helped verify compatibility across GTX, RTX, and integrated-graphics laptops.</p>
+        <div style="border-block-start:1px solid var(--border);padding-block-start:2rem;" class="about-hero-grid">
+          <div class="stack-md">
+            <p class="eyebrow">Contributors</p>
+            <p style="color:var(--text-muted);">Thanks to the hostel block testers, SSD donors, and friends who helped verify compatibility across GTX, RTX, and integrated-graphics laptops.</p>
+          </div>
+          <figure style="display:grid;place-items:center;" aria-label="Geometric diagram of GTX, RTX, and integrated-graphics laptop testing">
+            <svg viewBox="0 0 360 150" width="360" height="150" style="width:100%;height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="20" y="30" width="94" height="58" rx="8" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+              <text x="67" y="56" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-family="ui-monospace, monospace" font-size="11">GTX</text>
+              <circle cx="67" cy="72" r="3" fill="#8C9A84"/>
+              <rect x="133" y="30" width="94" height="58" rx="8" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+              <text x="180" y="56" text-anchor="middle" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="11">RTX</text>
+              <circle cx="180" cy="72" r="3" fill="#8C9A84"/>
+              <rect x="246" y="30" width="94" height="58" rx="8" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+              <text x="293" y="56" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-family="ui-monospace, monospace" font-size="11">iGPU</text>
+              <circle cx="293" cy="72" r="3" fill="#8C9A84"/>
+              <path d="M67 88v20h226V88M180 88v20" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+              <rect x="108" y="108" width="144" height="24" rx="12" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+              <text x="180" y="124" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="ui-monospace, monospace" font-size="10">10+ LAPTOPS TESTED</text>
+            </svg>
+          </figure>
         </div>
 
         <div style="border-block-start:1px solid var(--border);padding-block-start:2rem;" class="stack-md">
