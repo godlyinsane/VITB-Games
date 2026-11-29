@@ -242,17 +242,6 @@ e.preventDefault();
 document.addEventListener("wheel", lockScroll, { passive: false });
 document.addEventListener("touchmove", lockScroll, { passive: false });
 if (finePointer.matches && !reducedMotion.matches){
-document.querySelectorAll("[data-magnetic]").forEach((btn)=>{
-btn.addEventListener("pointermove",(e)=>{
-let r=btn.getBoundingClientRect();
-let dx=(e.clientX - (r.left + r.width / 2)) * 0.18;
-let dy=(e.clientY - (r.top + r.height / 2)) * 0.18;
-btn.style.transform = "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px)";
-});
-btn.addEventListener("pointerleave",()=>{
-btn.style.transform = "";
-});
-});
 document.addEventListener("pointermove",(e)=>{
 let card=e.target.closest(".game-card");
 if (!card) return;
