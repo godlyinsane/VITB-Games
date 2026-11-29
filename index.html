@@ -1,500 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Home | VITB Games</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <style>
-    :root {
-      /* Liquid Glass Variables */
-      --glass-bg: rgba(20, 20, 25, 0.7);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent: #ffd369;
-      --accent-glow: rgba(255, 211, 105, 0.3);
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.75);
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Helvetica, Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: var(--font-stack);
-      background: #050505;
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #canvas-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      filter: blur(80px);
-      opacity: 0.6;
-    }
-
-    /* ===== NAVBAR STYLES ===== */
-    .navbar-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 18px 60px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(25px) saturate(180%);
-      -webkit-backdrop-filter: blur(25px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.3rem;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    .site-name {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.8px;
-    }
-
-    .nav-right {
-      display: flex;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      padding: 12px 24px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid transparent;
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255,255,255,0.12);
-      transform: scale(1.05);
-      border-color: var(--glass-border);
-    }
-
-    @media (max-width: 850px) {
-      .navbar { padding: 10px 20px; }
-      .site-name { font-size: 1.2rem; }
-      .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
-    }
-
-    /* ===== REVEAL ANIMATIONS ===== */
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.2,1,0.3,1);
-    }
-
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ===== LIQUID INTERACTIVE EFFECT ===== */
-    .liquid-interactive {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .liquid-interactive::before {
-      content: "";
-      position: absolute;
-      top: var(--y,0);
-      left: var(--x,0);
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle closest-side, var(--accent-glow), transparent);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .liquid-interactive:hover::before { opacity: 1; }
-
-    .nav-btn span, .cta span, .feature-card h3, .feature-card p, .contributor-info h3, .collab-content * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ===== HERO SECTION ===== */
-    .hero {
-      padding: 250px 20px 100px;
-      text-align: center;
-      max-width: 950px;
-      margin: auto;
-      animation: revealUp 1.2s ease-out forwards;
-    }
-
-    .hero h1 {
-      font-size: clamp(3rem,8vw,4.5rem);
-      font-weight: 800;
-      letter-spacing: -2.5px;
-      background: linear-gradient(to bottom, #fff 60%, rgba(255,255,255,0.4));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 24px;
-    }
-
-    .hero p {
-      font-size: 1.4rem;
-      color: var(--text-muted);
-      max-width: 750px;
-      margin: 0 auto 50px;
-      line-height: 1.6;
-    }
-
-    .cta {
-      padding: 12px 36px;
-      border-radius: 100px;
-      background: var(--accent);
-      color: #000;
-      font-weight: 700;
-      font-size: 1.25rem;
-      text-decoration: none;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 10px 30px var(--accent-glow);
-      display: inline-block;
-    }
-
-    .cta:hover {
-      transform: scale(1.08);
-      box-shadow: 0 15px 50px var(--accent-glow);
-    }
-
-    /* ===== FEATURES SECTION ===== */
-    #about {
-      padding: 100px 20px 60px;
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    #about h2 {
-      text-align: center;
-      font-size: 3rem;
-      margin-bottom: 70px;
-      background: linear-gradient(to right, #fff, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
-    }
-
-    .feature-card {
-      background: rgba(20,20,25,0.4);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      border: 1px solid var(--glass-border);
-      border-radius: 30px;
-      padding: 50px;
-      transition: all 0.6s cubic-bezier(0.16,1,0.3,1);
-    }
-
-    .feature-card:hover {
-      transform: translateY(-15px) scale(1.02);
-      background: rgba(30,30,40,0.6);
-      border-color: var(--accent);
-    }
-
-    .feature-card h3 { margin-bottom: 20px; color: var(--accent); font-size: 1.7rem; }
-    .feature-card p { color: var(--text-muted); line-height: 1.7; font-size: 1.15rem; }
-
-    /* ===== COLLABORATE SECTION ===== */
-    #collab-info {
-      padding: 100px 20px 20px;
-      max-width: 900px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .collab-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--glass-border);
-      border-radius: 30px;
-      padding: 50px;
-      backdrop-filter: blur(10px);
-    }
-
-    /* ===== CONTRIBUTORS SECTION ===== */
-    #contributors {
-      padding: 20px 20px 120px;
-      max-width: 1200px;
-      margin: auto;
-      text-align: center;
-    }
-
-    #contributors h2 {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      background: linear-gradient(to right, #fff, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .contributors-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-    }
-
-    .contributor-card {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
-      padding: 20px 30px; /* Increased size */
-      border-radius: 16px;
-      min-width: 200px; /* Increased width */
-      transition: all 0.4s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .contributor-card:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--accent);
-      transform: translateY(-5px);
-    }
-
-    .contributor-info h3 { margin: 0; font-size: 1.15rem; color: #fff; font-weight: 700; } /* Slightly larger text */
-
-    footer {
-      padding: 100px 20px 60px;
-      text-align: center;
-      color: rgba(255,255,255,0.3);
-      border-top: 1px solid var(--glass-border);
-      background: rgba(0,0,0,0.5);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VITB Games — Campus-only PC game catalogue</title>
+  <meta name="description" content="Curated PC games for VIT Bhopal students. Skip restricted hostel Wi-Fi, pick from 79 tested titles and bundles, and order via WhatsApp.">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="VITB Games — Campus-only PC game catalogue">
+  <meta property="og:description" content="121 curated PC games and bundles for VIT Bhopal students. Zero Wi-Fi downloads.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>html{background:#F3F0E8;color:#121210}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0E0E0D;color:#F3F0E8}}html[data-theme="dark"]{background:#0E0E0D;color:#F3F0E8}</style>
+  <script>!function(){try{var t=localStorage.getItem("vitb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=4">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<canvas id="canvas-bg"></canvas>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>VITB Games</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/games/">Games</a>
+        <a class="nav-link" href="/games/ps-exclusives/">PS Exclusives</a>
+        <a class="nav-link" href="/games/latest/">Latest</a>
+        <a class="nav-link" href="/games/popular/">Popular</a>
+        <a class="nav-link" href="/games/indie/">Indie</a>
+        <a class="nav-link" href="/games/bundles/">Bundles</a>
+        <a class="nav-link" href="/pricing/">Pricing</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-cmd-open aria-label="Search games">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Search</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<div class="navbar-container">
-  <nav class="navbar">
-    <div class="nav-left">
-      <div class="logo">N</div>
-      <div class="site-name">VITB Games</div>
-    </div>
-    <div class="nav-right">
-      <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/about"><span>About</span></a>
-      <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/pricing"><span>Pricing</span></a>
-      <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/games"><span>Games</span></a>
-    </div>
-  </nav>
-</div>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">VIT Bhopal · Campus Catalogue</p>
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span class="hero-line">High-end gaming.</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line--2">No <span style="white-space:nowrap;">Wi-Fi</span> <em>worries.</em></span></span>
+          </h1>
+          <p class="hero-rotator" id="hero-rotator" aria-live="polite">121 curated PC titles · 22 latest releases</p>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="/games/" data-magnetic>
+              <span>Browse catalogue</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="/pricing/">See pricing ladder</a>
+          </div>
+        </div>
 
-<section class="hero">
-  <h1>High-End Gaming??<br>No Worries.</h1>
-  <p>
-    I am <strong>NooblyxMad</strong>. I provide a refined gaming experience for students stuck behind Wi-Fi restrictions and downloads. Get access to the latest AAA titles and premium Denuvo-protected content.
-  </p>
-  <a class="cta liquid-interactive" href="https://vitbgames.vercel.app/games"><span>Browse the Catalog</span></a>
-</section>
+        <div class="hero-stack" aria-hidden="true">
+          <div class="stack-tile stack-tile--1" style="background:#322E29;color:#F3F0E8;">
+            <div class="card-meta" style="color:inherit;opacity:0.78;"><span>LATEST</span><span>2026</span></div>
+            <div style="font-size:1.375rem;font-weight:600;line-height:1.05;letter-spacing:-0.025em;">Crimson<br><em>Desert</em></div>
+          </div>
+          <div class="stack-tile stack-tile--2" style="background:#BFC5B7;color:#121210;">
+            <div class="card-meta" style="color:inherit;opacity:0.78;"><span>INDIE</span><span>2018</span></div>
+            <div style="font-size:1.375rem;font-weight:600;line-height:1.05;letter-spacing:-0.025em;">Dead Cells</div>
+          </div>
+          <div class="stack-tile stack-tile--3" style="background:#D8CFC2;color:#121210;">
+            <div class="card-meta" style="color:inherit;opacity:0.78;"><span>3 GAMES</span><span>2025</span></div>
+            <div style="font-size:1.375rem;font-weight:600;line-height:1.05;letter-spacing:-0.025em;">Elden Ring<br><em>Trilogy</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="about">
-  <h2 class="reveal">Our Features</h2>
-  <div class="features-grid">
-    <div class="feature-card liquid-interactive reveal">
-      <h3>Premium Access</h3>
-      <p>Handpicked games, providing access to high-quality PC titles, focusing on stability and performance.</p>
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Catalogue summary">
+      <div class="container trust-grid">
+        <div><div class="trust-num">25</div><div class="eyebrow">Latest releases</div></div>
+        <div><div class="trust-num">32</div><div class="eyebrow">Popular classics</div></div>
+        <div><div class="trust-num">14</div><div class="eyebrow">Indie gems</div></div>
+        <div><div class="trust-num">33</div><div class="eyebrow">Curated bundles</div></div>
+        <div><div class="trust-num">0 GB</div><div class="eyebrow">Hostel Wi-Fi used</div></div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Built for campus life</p>
+        <h2 class="section-title" style="margin-block-start:0.5rem;">Skip the 90 GB wait.<br>Play <em>tonight.</em></h2>
+
+        <div class="bento-grid">
+          <div class="bento-tile bento-tile--span4 bento-tile--lg">
+            <div class="eyebrow">Tested archive</div>
+            <div class="bento-numeral">121</div>
+            <p>Every title is verified on campus laptops before it enters the list—no broken repacks or missing DLLs.</p>
+          </div>
+
+          <div class="bento-tile bento-tile--span2 bento-tile--sm">
+            <div class="eyebrow">Order flow</div>
+            <div class="bento-flow" aria-label="Four-step order flow">
+              <span class="flow-pill is-active" data-flow-step>Pick title</span>
+              <span class="flow-pill" data-flow-step>WhatsApp</span>
+              <span class="flow-pill" data-flow-step>Pendrive / SSD</span>
+              <span class="flow-pill" data-flow-step>Play</span>
+            </div>
+            <p style="font-size:0.9375rem;color:var(--text-muted);">One tap opens a prefilled WhatsApp message.</p>
+          </div>
+
+          <div class="bento-tile bento-tile--span3 bento-tile--md">
+            <div class="eyebrow">Why it exists</div>
+            <p style="font-family:var(--font-serif);font-style:italic;font-size:clamp(1.5rem,2.8vw,2.125rem);line-height:1.18;">“Built for hostel nights when campus Wi-Fi stalls at 200 KB/s.”</p>
+          </div>
+
+          <div class="bento-tile bento-tile--span3 bento-tile--md">
+            <div class="eyebrow">Price range</div>
+            <div class="stack-sm">
+              <div class="card-meta"><span>Indie</span><span>₹100</span></div>
+              <div class="card-meta"><span>Popular</span><span>up to ₹300</span></div>
+              <div class="card-meta"><span>Latest</span><span>up to ₹500</span></div>
+              <div class="card-meta"><span>Bundles</span><span>up to ₹600</span></div>
+            </div>
+          </div>
+
+          <div class="bento-tile bento-tile--span2 bento-tile--sm">
+            <div class="eyebrow">Zero friction</div>
+            <svg class="icon" style="width:1.75rem;height:1.75rem;color:var(--accent);" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            <p style="font-size:0.9375rem;color:var(--text-muted);">Bring a drive or external SSD on campus. Copy and launch.</p>
+          </div>
+
+          <div class="bento-tile bento-tile--span4 bento-tile--lg">
+            <div class="eyebrow">Missing a title?</div>
+            <h3 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Request any PC game on demand.</h3>
+            <div>
+              <a class="btn btn--ghost" href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20request%20a%20custom%20game" target="_blank" rel="noopener">Request on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky How-It-Works Story (Ink Section) -->
+    <section class="section section--ink">
+      <div class="container">
+        <p class="eyebrow">How it works</p>
+        <h2 class="section-title" style="margin-block-start:0.5rem;">Four steps from<br>list to <em>launch.</em></h2>
+
+        <div class="story-layout">
+          <div class="story-sticky" aria-live="polite">
+            <div class="story-panel is-active" data-panel="1">
+              <span class="eyebrow">Step 01 / 04</span>
+              <div>
+                <h3 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Browse the catalogue</h3>
+                <p style="color:var(--text-muted);margin-block-start:0.75rem;">Filter by Latest, Popular, Indie, or Bundles—or press <kbd class="kbd-hint">/</kbd> anywhere to search all 121 titles instantly.</p>
+              </div>
+            </div>
+            <div class="story-panel" data-panel="2">
+              <span class="eyebrow">Step 02 / 04</span>
+              <div>
+                <h3 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Pick your titles</h3>
+                <p style="color:var(--text-muted);margin-block-start:0.75rem;">Every card shows the release year, genre, and a live ready-to-play status. Bundles group 2 to 5 games for steep savings.</p>
+              </div>
+            </div>
+            <div class="story-panel" data-panel="3">
+              <span class="eyebrow">Step 03 / 04</span>
+              <div>
+                <h3 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Message on WhatsApp</h3>
+                <p style="color:var(--text-muted);margin-block-start:0.75rem;">Tap Order on WhatsApp. Your message is prefilled with the exact game title—just hit send and pick a meetup slot on campus.</p>
+              </div>
+            </div>
+            <div class="story-panel" data-panel="4">
+              <span class="eyebrow">Step 04 / 04</span>
+              <div>
+                <h3 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Copy and play</h3>
+                <p style="color:var(--text-muted);margin-block-start:0.75rem;">Transfer straight to your laptop or external SSD. No overnight hostel downloads, no throttled speeds.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-steps">
+            <article class="story-step is-active" data-step="1">
+              <div class="eyebrow">01 · Browse</div>
+              <h3 style="margin-block-start:0.5rem;font-size:1.25rem;">Clean, fast, searchable</h3>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Built to load in under two seconds even on weak campus 4G.</p>
+            </article>
+            <article class="story-step" data-step="2">
+              <div class="eyebrow">02 · Pick</div>
+              <h3 style="margin-block-start:0.5rem;font-size:1.25rem;">Single titles or packs</h3>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Grab one new release or an entire trilogy bundle for a weekend.</p>
+            </article>
+            <article class="story-step" data-step="3">
+              <div class="eyebrow">03 · Message</div>
+              <h3 style="margin-block-start:0.5rem;font-size:1.25rem;">Direct, no middlemen</h3>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">You text the creator directly. Clear timing, zero bots.</p>
+            </article>
+            <article class="story-step" data-step="4">
+              <div class="eyebrow">04 · Play</div>
+              <h3 style="margin-block-start:0.5rem;font-size:1.25rem;">Ready on your drive</h3>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Plug in, copy over, and launch offline.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Ladder Preview -->
+    <section class="section">
+      <div class="container" style="display:grid;gap:2.5rem;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;">
+          <div>
+            <p class="eyebrow">Transparent pricing</p>
+            <h2 class="section-title" style="margin-block-start:0.5rem;">Honest student <em>rates.</em></h2>
+          </div>
+          <a class="btn btn--ghost" href="/pricing/">Full pricing &amp; FAQ</a>
+        </div>
+
+        <div class="ladder" data-animated="false">
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Indie</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:17%;"></div></div>
+            <span class="mono" data-count-to="100">₹100</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Popular</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:50%;"></div></div>
+            <span class="mono" data-count-to="300">₹300</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Latest</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:83%;"></div></div>
+            <span class="mono" data-count-to="500">₹500</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Bundles</span>
+            <div class="ladder-track"><div class="ladder-bar ladder-bar--accent" style="--target-w:100%;"></div></div>
+            <span class="mono" data-count-to="600">₹600</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request Any Game Banner -->
+    <section class="section section--ink" style="padding-block:clamp(3.5rem,7vw,6rem);">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;">
+        <div>
+          <p class="eyebrow">Custom requests</p>
+          <h2 class="section-title" style="margin-block-start:0.5rem;">Don’t see your <em>game?</em></h2>
+          <p style="color:var(--text-muted);margin-block-start:0.75rem;">Send the title on WhatsApp. If it’s out on PC, we can usually source and prep it within 48 hours.</p>
+        </div>
+        <a class="btn btn--primary" href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20request%20a%20game" target="_blank" rel="noopener" data-magnetic>
+          <span>Request a title</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contributors -->
+    <section class="section" style="padding-block:clamp(3rem,6vw,5rem);">
+      <div class="container">
+        <p class="eyebrow">Credits</p>
+        <p style="margin-block-start:0.75rem;color:var(--text-muted);">Curated and maintained by <strong style="color:var(--text);">NooblyxMad</strong>, with testing help from hostel beta players and campus friends who keep the archive clean.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Campus-only service. Made by NooblyxMad.</p>
+      <div class="footer-links">
+        <a href="/games/">Catalogue</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+      </div>
     </div>
-    <div class="feature-card liquid-interactive reveal">
-      <h3>Up-to-Date Library</h3>
-      <p>Never lag behind. Our collection is updated regularly with the latest AAA releases as soon as they drop.</p>
+  </footer>
+
+  <!-- Mobile Full-Screen Sheet -->
+  <div class="mobile-sheet" id="mobile-sheet" data-open="false" aria-hidden="true">
+    <div>
+      <div class="nav-inner" style="padding-inline:0;">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></span>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Close menu">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-sheet-nav" aria-label="Mobile">
+        <a class="mobile-sheet-link" href="/" aria-current="page">Home</a>
+        <a class="mobile-sheet-link" href="/games/">All Games</a><a class="mobile-sheet-link" href="/games/ps-exclusives/">PS Exclusives (17)</a>
+        <a class="mobile-sheet-link" href="/games/latest/">Latest (25)</a>
+        <a class="mobile-sheet-link" href="/games/popular/">Popular (32)</a>
+        <a class="mobile-sheet-link" href="/games/indie/">Indie (14)</a>
+        <a class="mobile-sheet-link" href="/games/bundles/">Bundles (33)</a>
+        <a class="mobile-sheet-link" href="/pricing/">Pricing</a>
+        <a class="mobile-sheet-link" href="/about/">About</a>
+      </nav>
     </div>
-    <div class="feature-card liquid-interactive reveal">
-      <h3>Ready-to-Play</h3>
-      <p>Games are tested and ready-to-play, for stability and reliability, ensuring a smooth experience.</p>
-    </div>
-    <div class="feature-card liquid-interactive reveal">
-      <h3>On-Demand Requests</h3>
-      <p>Can’t find what you’re looking for? Request it and I'll source it for you, on demand.</p>
-    </div>
-    <div class="feature-card liquid-interactive reveal">
-      <h3>Bundle Value</h3>
-      <p>Complete game series available as bundles at a much lower cost compared to individual purchases.</p>
-    </div>
-    <div class="feature-card liquid-interactive reveal">
-      <h3>Campus-Only Focus</h3>
-      <p>Quick delivery, prioritized requests, and consistent support within the campus ecosystem.</p>
+    <p class="eyebrow">VIT Bhopal · Campus-only</p>
+  </div>
+
+  <!-- Mobile Bottom Thumb-Reach Search -->
+  <button type="button" class="btn btn--primary mobile-search-fab" data-cmd-open aria-label="Search games">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span>Search</span>
+  </button>
+
+  <!-- Command Palette -->
+  <div class="cmd-backdrop" id="cmd-palette" data-open="false" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search catalogue">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="cmd-input" id="cmd-input" type="search" placeholder="Search 121 games, genres, or bundles…" autocomplete="off" aria-label="Search games">
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div>
     </div>
   </div>
-</section>
 
-<section id="collab-info">
-  <div class="collab-card liquid-interactive reveal">
-    <div class="collab-content">
-      <h3 style="color: var(--accent); font-size: 1.8rem; margin-top: 0;">Support this project!</h3>
-      <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.8; margin-bottom: 0;">
-        VITB Games was built by nooblyxmad, a third year student from VIT. Every opinion shapes the website and the project. Whether you're a developer, a designer, or a gamer - your support makes this project possible. Help us keep the campus gaming scene alive and unrestricted.
-        <br><br>
-        <strong style="color: #fff;">Wanna help? Reach out to @nooblyxmad on discord.</strong>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="contributors">
-  <h2 class="reveal">Our Contributors</h2>
-  <div class="contributors-container reveal">
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Blesson T. Abraham</h3></div>
-    </div>
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Jayesh Mandal</h3></div>
-    </div>
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Ayush Misra</h3></div>
-    </div>
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Raunak Tripathi</h3></div>
-    </div>
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Abhishek Chauhan</h3></div>
-    </div>
-    <div class="contributor-card liquid-interactive">
-      <div class="contributor-info"><h3>Jayesh Joshi</h3></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  Campus-only service. Made with ❤️ by NooblyxMad. Play on.
-</footer>
-
-<script>
-  const canvas = document.getElementById('canvas-bg');
-  const ctx = canvas.getContext('2d');
-  let width, height;
-  let particles = [];
-  const colors = ['#ff0055', '#5500ff', '#00ffaa', '#ffd369', '#00ccff'];
-  let mouse = { x: -1000, y: -1000 };
-
-  class Particle {
-    constructor() { this.init(); }
-    init() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.8; 
-      this.vy = (Math.random() - 0.5) * 0.8;
-      this.size = Math.random() * 200 + 150;
-      this.color = colors[Math.floor(Math.random() * colors.length)];
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      const dx = mouse.x - this.x, dy = mouse.y - this.y;
-      if (Math.hypot(dx, dy) < 400) {
-        this.vx += dx * 0.00005;
-        this.vy += dy * 0.00005;
-      }
-      if (this.x < -this.size) this.x = width + this.size;
-      if (this.y < -this.size) this.y = height + this.size;
-      if (this.x > width + this.size) this.x = -this.size;
-      if (this.y > height + this.size) this.y = -this.size;
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = this.color;
-      ctx.globalAlpha = 0.4;
-      ctx.fill();
-    }
-  }
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    particles = [];
-    for (let i = 0; i < 15; i++) particles.push(new Particle());
-  }
-
-  function animate() {
-    ctx.clearRect(0,0,width,height);
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(animate);
-  }
-
-  resize();
-  animate();
-
-  document.addEventListener('mousemove', e => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  });
-
-  document.querySelectorAll('.liquid-interactive').forEach(el => {
-    el.addEventListener('mousemove', e => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--x', `${e.clientX - r.left}px`);
-      el.style.setProperty('--y', `${e.clientY - r.top}px`);
-    });
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => e.isIntersecting && e.target.classList.add('active'));
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
-
+  <script src="/assets/js/games.js?v=8" defer></script>
+  <script src="/assets/js/app.js?v=5" defer></script>
+  <script src="/assets/js/home.js" defer></script>
 </body>
 </html>

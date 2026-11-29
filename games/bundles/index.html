@@ -1,285 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Game Bundles | VITB Games</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <style>
-    :root {
-      --glass-bg: rgba(20, 20, 25, 0.7);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent: #ffd369;
-      --accent-glow: rgba(255, 211, 105, 0.3);
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.6);
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-    }
-
-    * { box-sizing: border-box; -webkit-font-smoothing: antialiased; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-stack);
-      background: radial-gradient(circle at 15% 15%, #1a1a2e 0%, transparent 45%),
-                  radial-gradient(circle at 85% 85%, #16213e 0%, transparent 45%), #050505;
-      background-attachment: fixed;
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Liquid System - Performance Optimized */
-    .liquid-interactive { position: relative; overflow: hidden; will-change: transform; }
-    .liquid-interactive::before {
-      content: "";
-      position: absolute;
-      top: var(--y, 0);
-      left: var(--x, 0);
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle closest-side, var(--accent-glow), transparent);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .liquid-interactive:hover::before { opacity: 1; }
-
-    /* ===== RECTANGULAR FULL-WIDTH NAVBAR PANEL ===== */
-    .navbar-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      max-width: 100%; 
-      padding: 18px 60px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(25px) saturate(180%);
-      -webkit-backdrop-filter: blur(25px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-      border-radius: 0;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-left { display: flex; align-items: center; gap: 16px; }
-    .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; box-shadow: 0 0 20px var(--accent-glow); }
-    .site-name { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.8px; }
-
-    .nav-links { display: flex; gap: 12px; }
-    .nav-btn {
-      padding: 12px 24px; border-radius: 14px; color: var(--text-main);
-      text-decoration: none; font-size: 1.05rem; font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      background: rgba(255,255,255,0.06); border: 1px solid transparent;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.12); transform: scale(1.05); border-color: var(--glass-border); }
-    .nav-btn span { position: relative; z-index: 1; }
-
-    /* Main Content Layout */
-    .main-content { padding: 220px 20px 80px; max-width: 1200px; margin: 0 auto; }
-    .page-header { text-align: center; margin-bottom: 40px; }
-    .page-title { font-size: 4rem; font-weight: 800; letter-spacing: -2.5px; margin-bottom: 20px; background: linear-gradient(to bottom, #fff 50%, rgba(255,255,255,0.5)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
-    .page-description { color: var(--text-muted); font-size: 1.3rem; line-height: 1.7; max-width: 800px; margin: 0 auto; }
-
-    /* Search Bar */
-    .search-container { max-width: 600px; margin: 0 auto 50px; padding: 0 20px; }
-    .search-box { width: 100%; padding: 18px 25px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 1.1rem; backdrop-filter: blur(10px); outline: none; transition: border-color 0.2s; }
-    .search-box:focus { border-color: var(--accent); }
-
-    /* Grid Layout - Systematic Rows */
-    .grid { 
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 35px;
-      margin-bottom: 80px; 
-    }
-      
-    .bundle-link { 
-      text-decoration: none; 
-      color: inherit; 
-      display: block;
-      height: 100%; 
-    }
-
-    .bundle-card { 
-      background: rgba(20, 20, 25, 0.3); 
-      backdrop-filter: blur(20px); 
-      border: 1px solid var(--glass-border); 
-      border-radius: 28px; 
-      padding: 35px; 
-      transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1); 
-      height: 100%; 
-      display: flex; 
-      flex-direction: column; 
-    }
-    .bundle-card:hover { transform: translateY(-10px); border-color: var(--accent); }
-    .bundle-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; color: var(--accent); position: relative; z-index: 1; }
-      
-    .tag { 
-      display: inline-block; 
-      padding: 6px 14px; 
-      background: rgba(255, 211, 105, 0.15); 
-      color: var(--accent); 
-      border-radius: 12px; 
-      font-size: 0.85rem; 
-      font-weight: 600; 
-      margin-bottom: 20px; 
-      width: fit-content;
-    }
-
-    .bundle-description { color: var(--text-muted); line-height: 1.7; font-size: 1.05rem; margin-bottom: 15px; position: relative; z-index: 1; flex-grow: 1; }
-
-    /* Status Footer Styles */
-    .card-footer {
-      border-top: 1px solid var(--glass-border);
-      padding-top: 15px;
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #4ade80;
-      border-radius: 50%;
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
-    }
-    .status-text {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .no-results { text-align: center; padding: 40px; display: none; width: 100%; grid-column: 1 / -1; }
-    .no-results h2 { font-size: 2.2rem; color: var(--accent); letter-spacing: -1px; }
-
-    footer { text-align: center; padding: 60px 20px 40px; font-size: 1rem; color: rgba(255,255,255,0.3); border-top: 1px solid var(--glass-border); }
-
-    @media (max-width: 850px) { 
-      .page-title { font-size: 3rem; } 
-      .grid { grid-template-columns: 1fr; } 
-      .navbar { padding: 10px 20px; }
-      .site-name { font-size: 1.2rem; }
-      .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Curated Bundles — VITB Games</title>
+  <meta name="description" content="21 multi-game PC bundles up to ₹600 at VITB Games, with lower per-title pricing.">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>html{background:#F3F0E8;color:#121210}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0E0E0D;color:#F3F0E8}}html[data-theme="dark"]{background:#0E0E0D;color:#F3F0E8}</style>
+  <script>!function(){try{var t=localStorage.getItem("vitb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=4">
 </head>
-
 <body>
-  <div class="navbar-container">
-    <nav class="navbar">
-      <div class="nav-left">
-        <div class="logo">N</div>
-        <div class="site-name">VITB Games</div>
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><filter id="vitb-grain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/></filter></defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/games/">Games</a>
+        <a class="nav-link" href="/games/ps-exclusives/">PS Exclusives</a>
+        <a class="nav-link" href="/games/latest/">Latest</a>
+        <a class="nav-link" href="/games/popular/">Popular</a>
+        <a class="nav-link" href="/games/indie/">Indie</a>
+        <a class="nav-link" href="/games/bundles/" aria-current="page">Bundles</a>
+        <a class="nav-link" href="/pricing/">Pricing</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd class="kbd-hint">/</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
-      <div class="nav-links">
-        <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/"><span>Home</span></a>
-        <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/pricing"><span>Pricing</span></a>
-        <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/games"><span>Games</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section style="padding-block:clamp(2.5rem,5vw,4rem) 1.5rem;">
+      <div class="container">
+        <p class="eyebrow">Collection 04 · Up to ₹600</p>
+        <h1 class="section-title" style="margin-block-start:0.5rem;">Curated <em>bundles.</em></h1>
+        <p style="color:var(--text-muted);margin-block-start:0.75rem;">33 multi-game packs (up to ₹600, or ₹150 / game for 6+ title packs).</p>
       </div>
-    </nav>
-  </div>
+    </section>
 
-  <div class="main-content">
-    <header class="page-header">
-      <h1 class="page-title">Bundle Bonus</h1>
-      <p class="page-description">Click on any bundle to buy it, prices vary for each bundle. Save more when you buy more. Game bundles are designed to reduce the price per title, making it easier to build collections or complete full game series without compromise.</p>
-    </header>
-
-    <div class="search-container">
-      <input type="text" id="bundleSearch" class="search-box" placeholder="Search for a bundle...">
+    <div class="filter-bar">
+      <div class="container filter-bar-inner">
+        <input class="filter-search" id="catalog-search" type="search" placeholder="Filter bundles or included games…" aria-label="Filter bundles">
+        <div class="filter-chips" id="catalog-chips" role="group" aria-label="Filter by genre"></div>
+        <select class="filter-select" id="catalog-sort" aria-label="Sort bundles">
+          <option value="default">Curated order</option>
+          <option value="title-asc">Title A–Z</option>
+          <option value="year-desc">Newest first</option>
+          <option value="year-asc">Oldest first</option>
+        </select>
+        <span class="eyebrow" id="catalog-count" aria-live="polite">33 titles</span>
+      </div>
     </div>
 
-    <div class="grid" id="bundle-grid"></div>
-  </div>
+    <section style="padding-block-end:clamp(4rem,8vw,7rem);">
+      <div class="container">
+        <div class="games-grid games-grid--bundles" id="catalog-grid" data-category="bundles">
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+        </div>
+        <div id="catalog-empty" hidden style="padding-block:4rem;text-align:center;" class="stack-md">
+          <p style="margin-inline:auto;color:var(--text-muted);">No matching bundles.</p>
+          <div><a class="btn btn--primary" id="catalog-request-btn" href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20request%20a%20custom%20bundle" target="_blank" rel="noopener">Request a custom bundle</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer>Campus-only service. Made with ❤️ by NooblyxMad. Play on.</footer>
+  <footer class="site-footer"><div class="container footer-inner"><p>Campus-only service. Made by NooblyxMad.</p><div class="footer-links"><a href="/games/">Catalogue</a><a href="/pricing/">Pricing</a><a href="/about/">About</a></div></div></footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const bundles = [
-        { title: "Grand Theft Auto: Series", tag: "Action - Open World • 5-6 Titles", description: "The definitive open-world experience. Includes GTA Vice City, San Andreas, III, IV, and V. Rule the criminal underworld across iconic cities through interconnected stories of crime and survival." },
-        { title: "Spider Man: Trilogy", tag: "Action/Adventure - Open World • 3 Titles", description: "Experience the complete Spider-Man universe. This bundle brings together Insomniac Games' critically acclaimed trilogy. From Peter Parker’s battle to save New York, to the rise of Miles Morales, and their explosive team-up against the ultimate Venom." },
-        { title: "COD Modern Warfare: Trilogy", tag: "FPS - Action • 3 Titles", description: "Experience the original Modern Warfare saga. Follow Captain Price and Task Force 141 through high-stakes global conflicts and iconic military operations that redefined the FPS genre." },
-        { title: "Assassin's Creed: Mega Bundle", tag: "Action - Stealth • 13 Titles", description: "Spanning centuries of history from ancient civilizations to the modern age. Explore massive historical worlds and experience the eternal conflict between Assassins and Templars." },
-        { title: "Read Dead Redemption: Duology", tag: "Action - Western • 2 Titles", description: "Includes RDR 1 and RDR 2. Tell the tragic and connected saga of the Van der Linde gang across a richly detailed America at the end of the outlaw era." },
-        { title: "God of War – Complete Bundle", tag: "Action - Adventure • 7 Titles", description: "Kratos' full journey from the fall of Olympus to his rebirth in Norse mythology. Experience high-octane combat and deep narrative across both the Greek and Norse sagas." },
-        { title: "Elden Ring: Trilogy", tag: "RPG - Action • 3 Titles", description: "Complete Elden Ring bundle, includes the base game, the expansion: Shadow of the Erdtree, and spin-off Nightreign. Uncover deep lore, face brutal bosses, and discover regions, enemies, and challenges beyond the original journey. A complete action-RPG experience for veterans." },
-        { title: "Fallout: Bundle", tag: "RPG - Open World • 5-6 Titles", description: "Explore the wasteland in this legendary RPG series. Includes mainline entries from the isometric originals to the sprawling 3D open worlds of post-nuclear America." },
-        { title: "Final Fantasy: Mega Bundle", tag: "JRPG - Action • 15+ Titles", description: "The ultimate fantasy journey. From classic turn-based roots to modern action-driven storytelling, explore richly crafted worlds with unique settings and unforgettable characters." },
-        { title: "Need for Speed: Mega Bundle", tag: "Racing - Arcade • 15+ Titles", description: "High-speed street culture and police pursuits. Race across cities in supercar collections featuring underground street racing and intense legal events." },
-        { title: "The Last of Us: Duology", tag: "Action - Survival • 2 Titles", description: "Follow Joel and Ellie’s emotionally charged journey through a post-apocalyptic world. Experience survival, loss, and deep human relationships in a stunningly realized world." },
-        { title: "Batman Arkham: Series", tag: "Action - Adventure • 4 Titles", description: "Become the Batman. Experience Asylum, City, Origins, and the epic Arkham Knight conclusion. Features detective-driven storytelling and the iconic Freeflow combat system." },
-        { title: "Horizon: Duology", tag: "Action - RPG • 2 Titles", description: "Aloy's journey across a world ruled by machines. Includes Zero Dawn and Forbidden West, featuring deep mystery and strategic combat against majestic mechanical creatures." },
-        { title: "DOOM: The Bundle", tag: "FPS - Action • 3-5 Titles", description: "Relentless first-person combat across Mars and Hell. Includes the classic foundations and the modern, high-speed reboots that defined fast-paced shooter action." },
-        { title: "Devil May Cry: Bundle", tag: "Hack & Slash • 5 Titles", description: "Stylish action at its finest. Follow the saga of demon hunters Dante and Nero through over-the-top combat and iconic weapons." },
-        { title: "Persona: Bundle", tag: "JRPG - Social Sim • Multi-Title", description: "Blend turn-based combat with social simulation. Experience psychological storytelling where school life meets supernatural threats in these modern JRPG classics." },
-        { title: "Resident Evil: Bundle", tag: "Survival Horror • 5-7 Titles", description: "A complete bundle of Resident Evil era, featuring intense survival horror and storytelling. This bundle spans from RE7 through Village and the RE4, with Revelations 1 & 2 bridging key story events - delivering the full modern experience in one pack." },
-        { title: "Kingdom Come Deliverance: Duology", tag: "RPG - Simulation • 2 Titles", description: "Realistic medieval simulation in Bohemia. Follow Henry's rise from a blacksmith's son to a knight amid large-scale battles and personal revenge." },
-        { title: "Demon Slayer: Duology", tag: "Fighting - Action • 2 Titles", description: "Witness the world of Kimetsu no Yaiba to life through action-packed combat and stylized presentation. Experience the anime’s story through cinematic battles, iconic characters, and visually striking attacks inspired by the series’ signature breathing techniques." },
-        { title: "Hitman: The Bundle", tag: "Stealth - Sandbox • Multi-Title", description: "The complete Agent 47 experience. Includes the World of Assassination trilogy. Execute high-profile targets across global sandbox locations using strategy and precision." },
-        { title: "Hollow Knight: Duology", tag: "Metroidvania - Action • 2 Titles", description: "Explore the vast world of Hallownest and beyond. Includes the original masterpiece and the agile adventure of Silksong featuring Hornet." },
-        { title: "Toby Fox Games", tag: "Indie - RPG • 2 Titles", description: "Heartfelt and humorous worlds of Undertale and Deltarune. Experience RPGs where choices matter and unforgettable characters await." }
-      ];
+  <div class="mobile-sheet" id="mobile-sheet" data-open="false" aria-hidden="true"><div><div class="nav-inner" style="padding-inline:0;"><span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></span><button type="button" class="icon-btn" data-menu-close aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="mobile-sheet-nav" aria-label="Mobile"><a class="mobile-sheet-link" href="/">Home</a><a class="mobile-sheet-link" href="/games/">All Games</a><a class="mobile-sheet-link" href="/games/ps-exclusives/">PS Exclusives (17)</a><a class="mobile-sheet-link" href="/games/latest/">Latest (25)</a><a class="mobile-sheet-link" href="/games/popular/">Popular (32)</a><a class="mobile-sheet-link" href="/games/indie/">Indie (14)</a><a class="mobile-sheet-link" href="/games/bundles/" aria-current="page">Bundles (33)</a><a class="mobile-sheet-link" href="/pricing/">Pricing</a><a class="mobile-sheet-link" href="/about/">About</a></nav></div><p class="eyebrow">VIT Bhopal · Campus-only</p></div>
+  <button type="button" class="btn btn--primary mobile-search-fab" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+  <div class="cmd-backdrop" id="cmd-palette" data-open="false" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search catalogue"><div class="cmd-dialog"><div class="cmd-input-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="cmd-input" id="cmd-input" type="search" placeholder="Search 121 games, genres, or bundles…" autocomplete="off" aria-label="Search games"><kbd class="kbd-hint">ESC</kbd></div><div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div></div></div>
 
-      const bundleGrid = document.getElementById('bundle-grid');
-      const searchBox = document.getElementById('bundleSearch');
-
-      function renderBundles(filter = "") {
-        const filtered = bundles.filter(b => 
-          b.title.toLowerCase().includes(filter.toLowerCase()) || 
-          b.description.toLowerCase().includes(filter.toLowerCase()) ||
-          b.tag.toLowerCase().includes(filter.toLowerCase())
-        );
-
-        if (filtered.length === 0) {
-          bundleGrid.innerHTML = `<div class="no-results" style="display:block"><h2>No bundles found.</h2></div>`;
-          return;
-        }
-
-        bundleGrid.innerHTML = filtered.map(b => `
-          <a href="https://wa.me/918955623907?text=Hello, I would like to buy the ${encodeURIComponent(b.title)}." class="bundle-link" target="_blank">
-            <div class="bundle-card liquid-interactive">
-              <span class="tag">${b.tag}</span>
-              <h3>${b.title}</h3>
-              <p class="bundle-description">${b.description}</p>
-              <div class="card-footer">
-                <div class="status-dot"></div>
-                <span class="status-text">Ready to Play</span>
-              </div>
-            </div>
-          </a>
-        `).join('');
-        
-        attachLiquidEffect();
-      }
-
-      function attachLiquidEffect() {
-        document.querySelectorAll('.liquid-interactive').forEach(el => {
-          el.onmousemove = e => {
-            const rect = el.getBoundingClientRect();
-            el.style.setProperty('--x', (e.clientX - rect.left) + 'px');
-            el.style.setProperty('--y', (e.clientY - rect.top) + 'px');
-          };
-        });
-      }
-
-      searchBox.oninput = e => renderBundles(e.target.value);
-      renderBundles();
-    });
-  </script>
+  <script src="/assets/js/games.js?v=8" defer></script>
+  <script src="/assets/js/app.js?v=5" defer></script>
+  <script src="/assets/js/catalog.js" defer></script>
 </body>
 </html>

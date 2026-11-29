@@ -1,310 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Games | VITB Games</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <style>
-    :root {
-      --glass-bg: rgba(20, 20, 25, 0.7);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent: #ffd369;
-      --accent-glow: rgba(255, 211, 105, 0.3);
-      --text-muted: rgba(255,255,255,0.75);
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: var(--font-stack);
-      background:
-        radial-gradient(circle at 15% 15%, #1a1a2e 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, #16213e 0%, transparent 45%),
-        #050505;
-      background-attachment: fixed;
-      color: #ffffff;
-      min-height: 100vh;
-    }
-
-    .liquid-interactive {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .liquid-interactive::before {
-      content: "";
-      position: absolute;
-      top: var(--y, 0);
-      left: var(--x, 0);
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle closest-side, var(--accent-glow), transparent);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .liquid-interactive:hover::before { opacity: 1; }
-
-    /* ===== RECTANGULAR FULL-WIDTH NAVBAR PANEL ===== */
-    .navbar-container {
-      position: fixed;
-      top: 0; /* Starts exactly at the top */
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%; /* Spans full width */
-      max-width: 100%; 
-      padding: 18px 60px; /* Panel padding */
-      background: var(--glass-bg);
-      backdrop-filter: blur(25px) saturate(180%);
-      -webkit-backdrop-filter: blur(25px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border); /* Border only on bottom */
-      border-radius: 0; /* Complete rectangle */
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.3rem;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-
-    .site-name {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.8px;
-    }
-
-    .nav-right {
-      display: flex;
-      gap: 12px;
-    }
-
-    .nav-btn {
-      padding: 12px 24px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid transparent;
-      color: #fff;
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .nav-btn:hover {
-      background: rgba(255,255,255,0.12);
-      transform: scale(1.05);
-      border-color: var(--glass-border);
-    }
-
-    .header {
-      padding: 220px 20px 60px; /* Added top padding to clear the new panel */
-      text-align: center;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .header h1 {
-      font-size: 4.2rem;
-      font-weight: 800;
-      letter-spacing: -2.5px;
-      margin-bottom: 24px;
-      background: linear-gradient(to bottom, #fff 50%, rgba(255,255,255,0.5));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
-
-    .header p {
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      line-height: 1.7;
-      max-width: 750px;
-      margin: auto;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 26px 30px;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-      text-decoration: none;
-      color: #fff;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .row:hover {
-      transform: translateY(-4px);
-      background: rgba(255,255,255,0.08);
-    }
-
-    .row-title {
-      font-size: 1.4rem;
-      font-weight: 600;
-    }
-
-    .row-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      max-width: 700px;
-    }
-
-    .arrow {
-      font-size: 1.4rem;
-      color: var(--accent);
-    }
-
-    footer {
-      text-align: center;
-      padding: 60px 20px;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    /* MOBILE OPTIMIZATION */
-    @media (max-width: 850px) {
-      .navbar { padding: 10px 20px; }
-      .site-name { font-size: 1.2rem; }
-      .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Games Hub — VITB Games</title>
+  <meta name="description" content="Explore all four curated collections at VITB Games: Latest releases, Popular classics, Indie gems, and Multi-game Bundles.">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>html{background:#F3F0E8;color:#121210}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0E0E0D;color:#F3F0E8}}html[data-theme="dark"]{background:#0E0E0D;color:#F3F0E8}</style>
+  <script>!function(){try{var t=localStorage.getItem("vitb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=4">
 </head>
-
 <body>
-
-  <div class="navbar-container">
-    <nav class="navbar">
-      <div class="nav-left">
-        <div class="logo">N</div>
-        <div class="site-name">VITB Games</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/games/" aria-current="page">Games</a>
+        <a class="nav-link" href="/games/ps-exclusives/">PS Exclusives</a>
+        <a class="nav-link" href="/games/latest/">Latest</a>
+        <a class="nav-link" href="/games/popular/">Popular</a>
+        <a class="nav-link" href="/games/indie/">Indie</a>
+        <a class="nav-link" href="/games/bundles/">Bundles</a>
+        <a class="nav-link" href="/pricing/">Pricing</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd class="kbd-hint">/</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
-
-      <div class="nav-right">
-        <a class="nav-btn liquid-interactive" href="/">Home</a>
-        <a class="nav-btn liquid-interactive" href="/pricing">Pricing</a>
-        <a class="nav-btn liquid-interactive" href="/games">Games</a>
-      </div>
-    </nav>
-  </div>
-
-  <section class="header">
-    <h1>Games Library</h1>
-    <p>
-      Browse all available game categories. Each section is curated
-      for performance, stability, and a smooth campus gaming experience.
-    </p>
-  </section>
-
-  <div class="container">
-    <div class="list">
-
-      <a class="row liquid-interactive" href="/games/titles">
-        <div>
-          <div class="row-title">Latest Releases</div>
-          <div class="row-desc">
-            The newest AAA titles with full updates, modern features,
-            and official DRM protection.
-          </div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
-
-      <a class="row liquid-interactive" href="/games/bundles">
-        <div>
-          <div class="row-title">Game Bundles</div>
-          <div class="row-desc">
-            Discounted collections and complete series with reduced
-            per-title pricing.
-          </div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
-
-      <a class="row liquid-interactive" href="/games/popular">
-        <div>
-          <div class="row-title">Popular Titles</div>
-          <div class="row-desc">
-            Reliable and affordable games backed by standard support
-            and stable performance.
-          </div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
-
-      <a class="row liquid-interactive" href="/games/indie">
-        <div>
-          <div class="row-title">Casual & Indie Games</div>
-          <div class="row-desc">
-            Lightweight, well-optimized titles that run smoothly on
-            most systems.
-          </div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
-
     </div>
+  </header>
+
+  <main id="main">
+    <section class="section" style="padding-block:clamp(3rem,7vw,6rem);">
+      <div class="container">
+        <p class="eyebrow">Catalogue · 121 entries</p>
+        <h1 class="section-title" style="margin-block-start:0.5rem;">Four shelves.<br>Zero <em>filler.</em></h1>
+        <p style="color:var(--text-muted);margin-block-start:1rem;">Pick a collection below, or press <kbd class="kbd-hint">/</kbd> to jump straight to any title.</p>
+
+        <div class="hub-grid" style="margin-block-start:2.5rem;">
+          <a class="hub-panel" href="/games/ps-exclusives/" style="grid-column:1 / -1;border-color:var(--border-strong);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="eyebrow" style="color:var(--accent);">Featured · PS Exclusives</span>
+              <span class="mono" style="font-size:var(--text-sm);color:var(--accent);">17 titles ↗</span>
+            </div>
+            <div>
+              <h2 style="font-size:var(--text-sub);letter-spacing:-0.02em;">PS Exclusives</h2>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">EA Sports UFC 2–4 · Undisputed · Bloodborne · Complete God of War Saga · Uncharted Collection</p>
+            </div>
+          </a>
+
+          <a class="hub-panel" href="/games/latest/">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="eyebrow">01 · Latest</span>
+              <span class="mono" style="font-size:var(--text-sm);color:var(--accent);">25 titles ↗</span>
+            </div>
+            <div>
+              <h2 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Latest Releases</h2>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">EA Sports FC 27 · Assassin’s Creed IV: Black Flag – Resynced · 007 First Light</p>
+            </div>
+          </a>
+
+          <a class="hub-panel" href="/games/popular/">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="eyebrow">02 · Popular</span>
+              <span class="mono" style="font-size:var(--text-sm);color:var(--accent);">32 titles ↗</span>
+            </div>
+            <div>
+              <h2 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Popular Classics</h2>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Red Dead Redemption 2 · Baldur’s Gate 3 · Hollow Knight: Silksong</p>
+            </div>
+          </a>
+
+          <a class="hub-panel" href="/games/indie/">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="eyebrow">03 · Indie</span>
+              <span class="mono" style="font-size:var(--text-sm);color:var(--accent);">14 titles ↗</span>
+            </div>
+            <div>
+              <h2 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Casual &amp; Indie</h2>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Blasphemous · Dead Cells · 5D Chess</p>
+            </div>
+          </a>
+
+          <a class="hub-panel" href="/games/bundles/">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="eyebrow">04 · Bundles</span>
+              <span class="mono" style="font-size:var(--text-sm);color:var(--accent);">33 packs ↗</span>
+            </div>
+            <div>
+              <h2 style="font-size:var(--text-sub);letter-spacing:-0.02em;">Curated Bundles</h2>
+              <p style="color:var(--text-muted);margin-block-start:0.5rem;">Elden Ring Trilogy · Spider-Man Trilogy · Assassin’s Creed Mega Bundle</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p>Campus-only service. Made by NooblyxMad.</p><div class="footer-links"><a href="/games/">Catalogue</a><a href="/pricing/">Pricing</a><a href="/about/">About</a></div></div></footer>
+
+  <div class="mobile-sheet" id="mobile-sheet" data-open="false" aria-hidden="true">
+    <div><div class="nav-inner" style="padding-inline:0;"><span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></span><button type="button" class="icon-btn" data-menu-close aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="mobile-sheet-nav" aria-label="Mobile"><a class="mobile-sheet-link" href="/">Home</a><a class="mobile-sheet-link" href="/games/" aria-current="page">All Games</a><a class="mobile-sheet-link" href="/games/ps-exclusives/">PS Exclusives (17)</a><a class="mobile-sheet-link" href="/games/latest/">Latest (25)</a><a class="mobile-sheet-link" href="/games/popular/">Popular (32)</a><a class="mobile-sheet-link" href="/games/indie/">Indie (14)</a><a class="mobile-sheet-link" href="/games/bundles/">Bundles (33)</a><a class="mobile-sheet-link" href="/pricing/">Pricing</a><a class="mobile-sheet-link" href="/about/">About</a></nav></div>
+    <p class="eyebrow">VIT Bhopal · Campus-only</p>
   </div>
+  <button type="button" class="btn btn--primary mobile-search-fab" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+  <div class="cmd-backdrop" id="cmd-palette" data-open="false" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search catalogue"><div class="cmd-dialog"><div class="cmd-input-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="cmd-input" id="cmd-input" type="search" placeholder="Search 121 games, genres, or bundles…" autocomplete="off" aria-label="Search games"><kbd class="kbd-hint">ESC</kbd></div><div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div></div></div>
 
-  <footer>
-    Campus-only service. Made with ❤️ by NooblyxMad. Play on.
-  </footer>
-
-  <script>
-    document.querySelectorAll('.liquid-interactive').forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--x', `${e.clientX - rect.left}px`);
-        el.style.setProperty('--y', `${e.clientY - rect.top}px`);
-      });
-    });
-  </script>
-
+  <script src="/assets/js/games.js?v=8" defer></script>
+  <script src="/assets/js/app.js?v=5" defer></script>
 </body>
 </html>

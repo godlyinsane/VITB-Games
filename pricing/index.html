@@ -1,377 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Pricing | VITB Games</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
-
-  <style>
-    :root {
-      /* Liquid Glass Variables */
-      --glass-bg: rgba(20, 20, 25, 0.7);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --accent: #ffd369; /* Your signature gold */
-      --accent-glow: rgba(255, 211, 105, 0.3);
-      --text-main: #ffffff;
-      --text-muted: rgba(255, 255, 255, 0.6);
-      /* Apple UI Font Stack */
-      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-
-    * { 
-      box-sizing: border-box; 
-      -webkit-font-smoothing: antialiased;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body {
-      font-family: var(--font-stack);
-      background: #000;
-      color: var(--text-main);
-      min-height: 100vh;
-      /* Dynamic Mesh Background */
-      background: 
-        radial-gradient(circle at 15% 15%, #1a1a2e 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, #16213e 0%, transparent 45%),
-        #050505;
-      background-attachment: fixed;
-    }
-
-    /* ===== LIQUID GLASS INTERACTION SYSTEM ===== */
-    .liquid-interactive {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .liquid-interactive::before {
-      content: "";
-      position: absolute;
-      top: var(--y, 0);
-      left: var(--x, 0);
-      width: 250px;
-      height: 250px;
-      background: radial-gradient(circle closest-side, var(--accent-glow), transparent);
-      transform: translate(-50%, -50%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .liquid-interactive:hover::before {
-      opacity: 1;
-    }
-
-    /* Ensure content stays above the glow layer */
-    .nav-btn span, .cta span, .card h3, .card p, .hero h1, .hero p, .category h2 {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ===== RECTANGULAR FULL-WIDTH NAVBAR PANEL ===== */
-    .navbar-container {
-      position: fixed;
-      top: 0; /* Starts exactly at the top */
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%; /* Spans full width */
-      max-width: 100%; 
-      padding: 18px 60px; /* Panel padding */
-      background: var(--glass-bg);
-      backdrop-filter: blur(25px) saturate(180%);
-      -webkit-backdrop-filter: blur(25px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border); /* Border only on bottom */
-      border-radius: 0; /* Complete rectangle */
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .nav-left { display: flex; align-items: center; gap: 16px; }
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.3rem;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-    .site-name { 
-      font-weight: 700; 
-      font-size: 1.5rem; 
-      letter-spacing: -0.8px; 
-    }
-
-    .nav-links { display: flex; gap: 12px; }
-    .nav-btn {
-      padding: 12px 24px;
-      border-radius: 14px;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 600;
-      background: rgba(255,255,255,0.06);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      border: 1px solid transparent;
-    }
-    .nav-btn:hover { 
-      background: rgba(255,255,255,0.12); 
-      transform: scale(1.05); 
-      border-color: var(--glass-border);
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      padding: 220px 20px 100px; /* Adjusted to clear full-width panel */
-      text-align: center;
-      max-width: 900px;
-      margin: auto;
-    }
-    .hero h1 {
-      font-size: 4.2rem;
-      font-weight: 800;
-      letter-spacing: -2.5px;
-      margin-bottom: 24px;
-      background: linear-gradient(to bottom, #fff 50%, rgba(255,255,255,0.5));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.1;
-    }
-    .hero p {
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      line-height: 1.7;
-      max-width: 750px;
-      margin: auto;
-    }
-
-    /* ===== CONTENT ===== */
-    .container {
-      max-width: 1150px;
-      margin: auto;
-      padding: 20px 20px 120px;
-    }
-
-    .category { margin-bottom: 80px; }
-    .category h2 {
-      margin-bottom: 60px;
-      text-align: center;
-      font-size: 2.8rem;
-      font-weight: 700;
-      letter-spacing: -1.5px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 32px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 45px;
-      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-12px);
-      background: rgba(255, 255, 255, 0.07);
-      border-color: var(--accent);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-    }
-
-    .card h3 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      color: var(--accent);
-      letter-spacing: -0.5px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      line-height: 1.8;
-      font-size: 1.1rem;
-      flex-grow: 1;
-    }
-
-    .cta {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 16px 40px;
-      border-radius: 100px;
-      background: var(--accent);
-      color: #000;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1.1rem;
-      text-align: center;
-      transition: 0.3s ease;
-      box-shadow: 0 10px 30px var(--accent-glow);
-    }
-
-    .cta:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 40px var(--accent-glow); }
-
-    footer {
-      text-align: center;
-      padding: 100px 20px 60px;
-      font-size: 1rem;
-      color: rgba(255,255,255,0.3);
-      border-top: 1px solid var(--glass-border);
-    }
-
-    @media (max-width: 850px) {
-      .hero h1 { font-size: 3rem; }
-      .navbar { padding: 10px 20px; }
-      .site-name { font-size: 1.2rem; }
-      .nav-btn { padding: 8px 16px; font-size: 0.9rem; }
-      .logo { width: 36px; height: 36px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pricing &amp; FAQ — VITB Games</title>
+  <meta name="description" content="Simple student-friendly pricing for VITB Games: Indie ₹100, Popular up to ₹300, Latest up to ₹500, Bundles up to ₹600.">
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>html{background:#F3F0E8;color:#121210}@media(prefers-color-scheme:dark){html:not([data-theme="light"]){background:#0E0E0D;color:#F3F0E8}}html[data-theme="dark"]{background:#0E0E0D;color:#F3F0E8}</style>
+  <script>!function(){try{var t=localStorage.getItem("vitb-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}}()</script>
+  <link rel="stylesheet" href="/assets/css/main.css?v=4">
 </head>
-
 <body>
-
-  <div class="navbar-container">
-    <nav class="navbar">
-      <div class="nav-left">
-        <div class="logo">N</div>
-        <div class="site-name">VITB Games</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/games/">Games</a>
+        <a class="nav-link" href="/games/ps-exclusives/">PS Exclusives</a>
+        <a class="nav-link" href="/games/latest/">Latest</a>
+        <a class="nav-link" href="/games/popular/">Popular</a>
+        <a class="nav-link" href="/games/indie/">Indie</a>
+        <a class="nav-link" href="/games/bundles/">Bundles</a>
+        <a class="nav-link" href="/pricing/" aria-current="page">Pricing</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd class="kbd-hint">/</kbd></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="mobile-sheet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
+    </div>
+  </header>
 
-      <div class="nav-links">
-        <a class="nav-btn liquid-interactive" href="https://vitbgames.vercel.app/"><span>Home</span></a>
-        <a class="nav-btn liquid-interactive" href="/pricing"><span>Pricing</span></a>
-        <a class="nav-btn liquid-interactive" href="/games"><span>Games</span></a>
-      </div>
-    </nav>
-  </div>
-
-  <section class="hero">
-    <h1>Pricing & Plans</h1>
-    <p>
-      Transparent, flexible pricing designed for campus users.
-      Choose the option that fits your needs, from premium access to
-      custom on-demand requests.
-    </p>
-  </section>
-
-  <div class="container">
-
-    <section class="category">
-      <h2>Premium Access</h2>
-      <div class="cards">
-        <div class="card liquid-interactive">
-          <h3>Latest Releases</h3>
-          <p>
-            Premium access to the latest high-demand PC titles,
-            focusing on stability, performance, and a complete experience.
-          </p>
-          <p> Price: Upto ₹500 /- </p>
-          <p> The more you buy, the lesser the price. </p>
-          <a class="cta" href="/games/titles/"><span>Explore Titles</span></a>
+  <main id="main">
+    <section class="section" style="padding-block:clamp(3rem,7vw,6rem);">
+      <div class="container stack-lg">
+        <div>
+          <p class="eyebrow">Pricing</p>
+          <h1 class="section-title" style="margin-block-start:0.5rem;">Flat tiers.<br>No <em>surprises.</em></h1>
+          <p style="color:var(--text-muted);margin-block-start:1rem;">Pay only after the transfer finishes and you verify the files on your laptop.</p>
         </div>
 
-        <div class="card liquid-interactive">
-          <h3>Bundle Bonus</h3>
-          <p>
-            Reduced per-title pricing when purchasing multiple games.
-            Ideal for building collections or completing series.
-          </p>
-          <p> Price: Upto ₹600/- </p>
-          <p> Usually contains at least 5-6 titles, 12 max.</p>
-          <a class="cta" href="/games/bundles"><span>View Game Bundles</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="category">
-      <h2>Standard Games</h2>
-      <div class="cards">
-        <div class="card liquid-interactive">
-          <h3>Popular</h3>
-          <p>
-            Reliable and affordable games backed by standard support,
-            offering stable performance and easy assistance for a smooth
-            gaming experience.
-          </p>
-          <p> Price: Upto ₹300/- </p>
-          <a class="cta" href="/games/popular/"><span>View Popular Games</span></a>
+        <div class="ladder" data-animated="false">
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Indie</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:17%;"></div></div>
+            <span class="mono" data-count-to="100">₹100</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Popular</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:50%;"></div></div>
+            <span class="mono" data-count-to="300">₹300</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Latest</span>
+            <div class="ladder-track"><div class="ladder-bar" style="--target-w:83%;"></div></div>
+            <span class="mono" data-count-to="500">₹500</span>
+          </div>
+          <div class="ladder-row">
+            <span class="mono" style="font-size:var(--text-sm);">Bundles</span>
+            <div class="ladder-track"><div class="ladder-bar ladder-bar--accent" style="--target-w:100%;"></div></div>
+            <span class="mono" data-count-to="600">₹600</span>
+          </div>
         </div>
 
-        <div class="card liquid-interactive">
-          <h3>Casual / Indie Games</h3>
-          <p>
-            Lightweight, well-optimized games that run smoothly on most
-            systems, offering engaging and accessible gameplay experiences.
-          </p>
-          <p> Price: ₹100/- each </p>
-          <a class="cta" href="/games/indie"><span>Explore Casual & Indie</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="category">
-      <h2>Custom / On-Demand</h2>
-      <div class="cards">
-        <div class="card liquid-interactive">
-          <h3>Request-Based Pricing</h3>
-          <p>
-            Pricing varies based on demand, availability, and complexity. If it is not in the games list, submit a request here.
-          </p>
-          <a class="cta" href="https://wa.me/918955623907?text=Hello!%20I%20would%20like%20to%20request%20a%20game." target="_blank" rel="noopener noreferrer">
-  <span>Submit Request</span>
-</a>
-
+        <div class="hub-grid">
+          <div class="bento-tile">
+            <div class="eyebrow">Latest</div>
+            <div class="bento-numeral">₹500</div>
+            <p style="color:var(--text-muted);">Up to ₹500 for 2024–2025 AAA releases, including large 100 GB+ titles.</p>
+            <a class="btn btn--ghost" href="/games/latest/">Browse Latest</a>
+          </div>
+          <div class="bento-tile">
+            <div class="eyebrow">Bundles</div>
+            <div class="bento-numeral">₹600</div>
+            <p style="color:var(--text-muted);">Up to ₹600 for 2–5 game packs, or ₹150 per game for larger 6+ title mega bundles.</p>
+            <a class="btn btn--primary" href="/games/bundles/">Browse Bundles</a>
+          </div>
+          <div class="bento-tile">
+            <div class="eyebrow">Popular</div>
+            <div class="bento-numeral">₹300</div>
+            <p style="color:var(--text-muted);">Up to ₹300 for proven classics like RDR2, GTA V, and Baldur’s Gate 3.</p>
+            <a class="btn btn--ghost" href="/games/popular/">Browse Popular</a>
+          </div>
+          <div class="bento-tile">
+            <div class="eyebrow">Indie &amp; Custom</div>
+            <div class="bento-numeral">₹100</div>
+            <p style="color:var(--text-muted);">Indie games are ₹100 each. Custom requests are priced fairly on WhatsApp.</p>
+            <a class="btn btn--ghost" href="/games/indie/">Browse Indie</a>
+          </div>
         </div>
       </div>
     </section>
 
-  </div>
+    <section class="section section--ink" style="padding-block:clamp(3.5rem,7vw,6rem);">
+      <div class="container stack-md">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="section-title">Plain answers.</h2>
+        <div class="faq-list" style="margin-block-start:1rem;">
+          <details class="faq-item">
+            <summary class="faq-summary"><span>How do I receive the games?</span><span class="mono">+</span></summary>
+            <div class="faq-body">Bring a pendrive, external SSD, or your laptop directly to the agreed campus spot. Transfers happen over USB 3.2—most games copy in 3 to 8 minutes.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary"><span>Do I need hostel Wi-Fi to play?</span><span class="mono">+</span></summary>
+            <div class="faq-body">No. Every single-player title in the catalogue launches completely offline once copied.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary"><span>What if a game doesn’t launch on my laptop?</span><span class="mono">+</span></summary>
+            <div class="faq-body">Message on WhatsApp. We’ll help with missing Visual C++ / DirectX runtimes or swap the title if your hardware can’t run it.</div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary"><span>Can I request a game that isn’t listed?</span><span class="mono">+</span></summary>
+            <div class="faq-body">Yes—tap any Request button or send the title on WhatsApp. Custom requests are usually ready within 48 hours.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <footer>
-    Campus-only service. Made with ❤️ by NooblyxMad.
-  </footer>
+  <footer class="site-footer"><div class="container footer-inner"><p>Campus-only service. Made by NooblyxMad.</p><div class="footer-links"><a href="/games/">Catalogue</a><a href="/pricing/">Pricing</a><a href="/about/">About</a></div></div></footer>
 
-  <script>
-    const interactives = document.querySelectorAll('.liquid-interactive');
+  <div class="mobile-sheet" id="mobile-sheet" data-open="false" aria-hidden="true"><div><div class="nav-inner" style="padding-inline:0;"><span class="brand"><span class="brand-mark" aria-hidden="true"></span><span>VITB Games</span></span><button type="button" class="icon-btn" data-menu-close aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="mobile-sheet-nav" aria-label="Mobile"><a class="mobile-sheet-link" href="/">Home</a><a class="mobile-sheet-link" href="/games/">All Games</a><a class="mobile-sheet-link" href="/games/ps-exclusives/">PS Exclusives (17)</a><a class="mobile-sheet-link" href="/games/latest/">Latest (25)</a><a class="mobile-sheet-link" href="/games/popular/">Popular (32)</a><a class="mobile-sheet-link" href="/games/indie/">Indie (14)</a><a class="mobile-sheet-link" href="/games/bundles/">Bundles (33)</a><a class="mobile-sheet-link" href="/pricing/" aria-current="page">Pricing</a><a class="mobile-sheet-link" href="/about/">About</a></nav></div><p class="eyebrow">VIT Bhopal · Campus-only</p></div>
+  <button type="button" class="btn btn--primary mobile-search-fab" data-cmd-open aria-label="Search games"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+  <div class="cmd-backdrop" id="cmd-palette" data-open="false" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Search catalogue"><div class="cmd-dialog"><div class="cmd-input-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="cmd-input" id="cmd-input" type="search" placeholder="Search 121 games, genres, or bundles…" autocomplete="off" aria-label="Search games"><kbd class="kbd-hint">ESC</kbd></div><div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div></div></div>
 
-    interactives.forEach(el => {
-      el.addEventListener('mousemove', e => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        el.style.setProperty('--x', `${x}px`);
-        el.style.setProperty('--y', `${y}px`);
-      });
-    });
-  </script>
-
+  <script src="/assets/js/games.js?v=8" defer></script>
+  <script src="/assets/js/app.js?v=5" defer></script>
+  <script src="/assets/js/home.js" defer></script>
 </body>
 </html>

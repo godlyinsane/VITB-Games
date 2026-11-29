@@ -1,0 +1,17 @@
+{
+  "name": "VITB Games",
+  "short_name": "VITB Games",
+  "description": "Campus-only PC game catalogue and WhatsApp ordering for VIT Bhopal students.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F0E8",
+  "theme_color": "#F3F0E8",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
