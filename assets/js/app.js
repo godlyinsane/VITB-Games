@@ -6,8 +6,7 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------------- Theme Toggle ---------------- */
-  function getEffectiveTheme() {
+    function getEffectiveTheme() {
     const saved = localStorage.getItem("vitb-theme");
     if (saved === "light" || saved === "dark") return saved;
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -39,8 +38,7 @@
     }
   });
 
-  /* ---------------- Mobile Menu Sheet ---------------- */
-  const sheet = document.getElementById("mobile-sheet");
+    const sheet = document.getElementById("mobile-sheet");
   function setSheet(open) {
     if (!sheet) return;
     sheet.setAttribute("data-open", String(open));
@@ -59,8 +57,7 @@
     if (e.target.closest("[data-menu-close]")) setSheet(false);
   });
 
-  /* ---------------- Command Palette (Cmd/Ctrl+K or /) ---------------- */
-  const cmdBackdrop = document.getElementById("cmd-palette");
+    const cmdBackdrop = document.getElementById("cmd-palette");
   const cmdInput = document.getElementById("cmd-input");
   const cmdResults = document.getElementById("cmd-results");
   let cmdIndex = 0;
@@ -108,16 +105,16 @@
       .map((g, i) => {
         const tag = g.bundleCount ? g.bundleCount + " games" : g.category;
         return (
-          '<a class="cmd-item" role="option" aria-selected="' +
+          '<button type="button" class="cmd-item" role="option" aria-selected="' +
           (i === 0 ? "true" : "false") +
-          '" href="' +
-          window.VITB_WA_URL(g.title) +
-          '" target="_blank" rel="noopener" data-cmd-idx="' +
+          '" data-cmd-idx="' +
           i +
+          '" data-game-id="' +
+          escapeHtml(g.id) +
           '">' +
           '<span><strong>' + escapeHtml(g.title) + '</strong> <span class="eyebrow" style="margin-inline-start:0.5rem;">' + escapeHtml(tag) + '</span></span>' +
-          '<span class="mono" style="font-size:0.75rem;color:var(--accent);">Order ↗</span>' +
-          "</a>"
+          '<span class="mono" style="font-size:0.75rem;color:var(--accent);">Details ↗</span>' +
+          "</button>"
         );
       })
       .join("");
@@ -126,6 +123,7 @@
   function openCmd() {
     if (!cmdBackdrop) return;
     setSheet(false);
+    document.body.style.overflow = "hidden";
     cmdBackdrop.setAttribute("data-open", "true");
     cmdBackdrop.setAttribute("aria-hidden", "false");
     renderCmdResults(cmdInput ? cmdInput.value : "");
@@ -141,6 +139,7 @@
     if (!cmdBackdrop) return;
     cmdBackdrop.setAttribute("data-open", "false");
     cmdBackdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
   }
 
   document.addEventListener("click", (e) => {
@@ -188,12 +187,75 @@
       openCmd();
     } else if (e.key === "Escape") {
       closeCmd();
+      closeGameModal();
       setSheet(false);
     }
   });
 
-  /* ---------------- Magnetic Buttons & Card Specular ---------------- */
-  if (finePointer.matches && !reducedMotion.matches) {
+    let modalEl = null;
+  function ensureModal() {
+    if (modalEl) return modalEl;
+    modalEl = document.createElement("div");
+    modalEl.className = "game-modal-backdrop";
+    modalEl.setAttribute("data-open", "false");
+    modalEl.setAttribute("aria-hidden", "true");
+    modalEl.setAttribute("role", "dialog");
+    modalEl.setAttribute("aria-modal", "true");
+    modalEl.innerHTML = '<div class="game-modal" id="game-modal-card"></div>';
+    document.body.appendChild(modalEl);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl || e.target.closest("[data-modal-close]")) closeGameModal();
+    });
+    return modalEl;
+  }
+
+  function closeGameModal() {
+    if (!modalEl) return;
+    modalEl.setAttribute("data-open", "false");
+    modalEl.setAttribute("aria-hidden", "true");
+  }
+
+  function openGameModal(id) {
+    const g = (window.VITB_GAMES || []).find((x) => x.id === id);
+    if (!g) return;
+    const m = ensureModal();
+    const tone = window.VITB_HASH_COVER(g.title);
+    const isB = Boolean(g.bundleCount);
+    const perTitle = isB ? (g.bundleCount > 5 ? 150 : Math.round(600 / g.bundleCount)) : null;
+    const catUrl = "/games/" + g.category + "/";
+    m.querySelector("#game-modal-card").innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">' +
+      '<div style="display:flex;align-items:center;gap:0.75rem;">' +
+      '<span style="width:36px;height:48px;border-radius:6px;background:' + tone.bg + ";color:" + tone.fg + ';display:grid;place-items:center;font-family:var(--font-mono);font-size:0.6875rem;flex-shrink:0;">' + g.year + "</span>" +
+      '<div><div class="eyebrow">' + escapeHtml(g.category) + (isB ? " · " + g.bundleCount + " titles" : "") + '</div><h2 style="font-size:1.375rem;line-height:1.15;letter-spacing:-0.02em;margin-block-start:0.15rem;">' + escapeHtml(g.title) + "</h2></div></div>" +
+      '<button type="button" class="icon-btn" data-modal-close aria-label="Close details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<p style="color:var(--text-muted);font-size:0.9375rem;line-height:1.5;">' + escapeHtml(g.desc || "") + "</p>" +
+      (isB && g.includes ? '<p style="font-size:0.875rem;line-height:1.45;"><strong>Includes:</strong> ' + g.includes.map(escapeHtml).join(" · ") + "</p>" : "") +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+      '<div class="genre-row">' + g.genre.map((x) => '<span class="chip">' + escapeHtml(x) + "</span>").join("") + "</div>" +
+      '<span class="status-ready"><span class="status-dot" aria-hidden="true"></span>' + (isB ? (g.bundleCount > 5 ? "₹150 / game" : "~₹" + perTitle + " / title") : "Ready to play") + "</span></div>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-block-start:0.25rem;">' +
+      '<a class="btn btn--primary" style="flex:1;" href="' + window.VITB_WA_URL(g.title) + '" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
+      '<a class="btn btn--ghost" href="' + catUrl + '">View shelf</a></div>';
+    m.setAttribute("data-open", "true");
+    m.setAttribute("aria-hidden", "false");
+    const closeBtn = m.querySelector("[data-modal-close]");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  document.addEventListener("click", (e) => {
+    const cmdItem = e.target.closest(".cmd-item[data-game-id]");
+    if (cmdItem) {
+      closeCmd();
+      openGameModal(cmdItem.dataset.gameId);
+      return;
+    }
+    if (e.target.closest("a, button")) return;
+    const slot = e.target.closest(".game-card-slot[data-id]");
+    if (slot) openGameModal(slot.dataset.id);
+  });
+
+    if (finePointer.matches && !reducedMotion.matches) {
     document.querySelectorAll("[data-magnetic]").forEach((btn) => {
       btn.addEventListener("pointermove", (e) => {
         const r = btn.getBoundingClientRect();
@@ -215,8 +277,7 @@
     }, { passive: true });
   }
 
-  /* ---------------- Shared Helpers ---------------- */
-  function escapeHtml(str) {
+    function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
