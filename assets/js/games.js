@@ -1,4 +1,4 @@
-window.VITB_WHATSAPP = "919876543210";
+window.VITB_WHATSAPP = "918359905202";
 window.VITB_COVER_PALETTE=[{bg:"#D8CFC2",fg:"#121210"},{bg:"#CBB0A1",fg:"#121210"},{bg:"#BFC5B7",fg:"#121210"},{bg:"#B8BCC0",fg:"#121210"},{bg:"#D9C9A8",fg:"#121210"},{bg:"#322E29",fg:"#F3F0E8"},{bg:"#2C342B",fg:"#F3F0E8"},{bg:"#352E32",fg:"#F3F0E8"},{bg:"#463B30",fg:"#F3F0E8"},{bg:"#242628",fg:"#F3F0E8"}];
 window.VITB_HASH_COVER = function (title) {
   let h = 2166136261;

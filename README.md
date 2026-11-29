@@ -113,7 +113,7 @@ All runtime configuration lives in [`assets/js/games.js`](assets/js/games.js) an
 
 | Setting / Key | Location | Default Value | Description |
 | :--- | :--- | :--- | :--- |
-| `window.VITB_WHATSAPP` | `assets/js/games.js` | `"919876543210"` | Target WhatsApp number (country code + digits, no `+` or spaces) used by `VITB_WA_URL()`. |
+| `window.VITB_WHATSAPP` | `assets/js/games.js` | `"918359905202"` | Target WhatsApp number (country code + digits, no `+` or spaces) used by `VITB_WA_URL()`. |
 | `window.VITB_COVER_PALETTE` | `assets/js/games.js` | `10` warm/ink tones | Deterministic background/foreground pairs hashed from each game title. |
 | `localStorage["vitb-theme"]` | `assets/js/app.js` | System `prefers-color-scheme` | Stores manual `"light"` or `"dark"` theme preference. |
 | `cleanUrls` / `trailingSlash` | `vercel.json` | `true` / `true` | Serves directory `index.html` pages cleanly without `.html` extensions. |
