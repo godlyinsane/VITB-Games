@@ -68,16 +68,17 @@
               <rect x="92" y="102" width="176" height="22" rx="11" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
               <text x="180" y="117" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="ui-monospace, monospace" font-size="10" letter-spacing="0.08em">WI-FI · 200 KB/S STALLED</text>
               <!-- Geometric Laptop -->
-              <rect x="84" y="138" width="192" height="104" rx="10" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
-              <rect x="96" y="150" width="168" height="80" rx="5" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+              <rect x="84" y="138" width="192" height="104" rx="8" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5"/>
+              <rect x="94" y="148" width="172" height="84" rx="4" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
               <!-- Stalled 90 GB Game Download inside laptop -->
               <text x="114" y="172" fill="currentColor" fill-opacity="0.88" font-family="ui-monospace, monospace" font-size="10">GAME.PKG</text>
               <text x="246" y="172" text-anchor="end" fill="#E8441C" font-family="ui-monospace, monospace" font-size="10">11% / 90 GB</text>
               <rect x="114" y="182" width="132" height="8" rx="4" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
               <rect x="114" y="182" width="16" height="8" rx="4" fill="#E8441C"/>
               <text x="114" y="208" fill="currentColor" fill-opacity="0.52" font-family="ui-monospace, monospace" font-size="9">ETA: 4 DAYS · 11:04 PM</text>
-              <!-- Laptop base -->
-              <path d="M62 242h236l-10 12H72l-10-12z" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>
+              <!-- Clean Unibody Laptop Base + Thumb Notch -->
+              <path d="M64 242h232v4a6 6 0 0 1-6 6H70a6 6 0 0 1-6-6v-4z" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M164 242v3a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
             </svg>
           </figure>
         </div>
@@ -98,33 +99,52 @@
           </div>
           <figure style="display:grid;place-items:center;" aria-label="Diagram showing game files pulled from Steam, Epic, GOG, and EA into the local SSD">
             <svg viewBox="0 0 360 176" width="360" height="176" style="width:100%;max-inline-size:360px;height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Storefront nodes on the left -->
-              <rect x="16" y="16" width="112" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
-              <text x="72" y="35" text-anchor="middle" fill="currentColor" fill-opacity="0.88" font-family="ui-monospace, monospace" font-size="10.5">Steam</text>
+              <!-- Steam -->
+              <rect x="12" y="14" width="124" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+              <g transform="translate(24 21)" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.3">
+                <circle cx="8" cy="8" r="6.5"/>
+                <circle cx="10.2" cy="5.8" r="2.2"/>
+                <path d="M2 10.5l4.2 1.8a2 2 0 0 0 2.6-1.1l1.2-3.4" stroke-linecap="round"/>
+              </g>
+              <text x="84" y="33" text-anchor="middle" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10.5">Steam</text>
 
-              <rect x="16" y="54" width="112" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
-              <text x="72" y="73" text-anchor="middle" fill="currentColor" fill-opacity="0.88" font-family="ui-monospace, monospace" font-size="10.5">Epic Games</text>
+              <!-- Epic Games -->
+              <rect x="12" y="52" width="124" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+              <g transform="translate(24 59)" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.3" stroke-linejoin="round">
+                <path d="M2.5 2h11v9.5L8 14.5l-5.5-3V2z"/>
+                <path d="M5.5 5.5h5M5.5 8h4M5.5 10.5h5" stroke-linecap="round"/>
+              </g>
+              <text x="86" y="71" text-anchor="middle" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10.5">Epic Games</text>
 
-              <rect x="16" y="92" width="112" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
-              <text x="72" y="111" text-anchor="middle" fill="currentColor" fill-opacity="0.88" font-family="ui-monospace, monospace" font-size="10.5">GOG</text>
+              <!-- GOG -->
+              <rect x="12" y="90" width="124" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+              <g transform="translate(24 97)" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.3" stroke-linejoin="round">
+                <rect x="2" y="2" width="12" height="12" rx="3"/>
+                <circle cx="8" cy="8" r="2.6"/>
+              </g>
+              <text x="84" y="109" text-anchor="middle" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10.5">GOG</text>
 
-              <rect x="16" y="130" width="112" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
-              <text x="72" y="149" text-anchor="middle" fill="currentColor" fill-opacity="0.88" font-family="ui-monospace, monospace" font-size="10.5">EA / Ubisoft</text>
+              <!-- EA / Ubisoft -->
+              <rect x="12" y="128" width="124" height="30" rx="15" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25"/>
+              <g transform="translate(24 135)" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="6.5"/>
+                <path d="M5.5 10l2.2-4.5h3M5 7.8h3.5M10.5 10l-1-2"/>
+              </g>
+              <text x="86" y="147" text-anchor="middle" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10.5">EA Launcher</text>
 
               <!-- Fetching arrows converging to local drive -->
-              <path d="M132 31h48l48 52" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M132 69h52l44 16" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M132 107h52l44-16" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M132 145h48l48-52" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Arrowhead at destination -->
+              <path d="M140 29h40l48 52" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M140 67h44l44 16" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M140 105h44l44-16" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M140 143h40l48-52" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M222 82l8 6-8 6" stroke="#E8441C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 
               <!-- Destination SSD / Archive -->
-              <rect x="236" y="54" width="108" height="68" rx="12" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
-              <circle cx="254" cy="74" r="3" fill="#8C9A84"/>
-              <text x="264" y="77" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10">LOCAL SSD</text>
-              <text x="252" y="98" fill="currentColor" fill-opacity="0.58" font-family="ui-monospace, monospace" font-size="9">Original files</text>
-              <text x="252" y="111" fill="#8C9A84" font-family="ui-monospace, monospace" font-size="9">Legally activated</text>
+              <rect x="236" y="54" width="112" height="68" rx="12" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5"/>
+              <circle cx="252" cy="74" r="3" fill="#8C9A84"/>
+              <text x="262" y="77" fill="currentColor" fill-opacity="0.9" font-family="ui-monospace, monospace" font-size="10">LOCAL SSD</text>
+              <text x="250" y="98" fill="currentColor" fill-opacity="0.58" font-family="ui-monospace, monospace" font-size="9">Original files</text>
+              <text x="250" y="111" fill="#8C9A84" font-family="ui-monospace, monospace" font-size="9">Legally activated</text>
             </svg>
           </figure>
         </div>
