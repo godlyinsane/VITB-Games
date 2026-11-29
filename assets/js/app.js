@@ -147,7 +147,7 @@
     if (e.target.closest("[data-cmd-open]")) {
       e.preventDefault();
       openCmd();
-    } else if (e.target === cmdBackdrop) {
+    } else if (e.target.closest("[data-cmd-close]") || e.target === cmdBackdrop) {
       closeCmd();
     }
   });
@@ -180,6 +180,9 @@
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       cmdBackdrop && cmdBackdrop.getAttribute("data-open") === "true" ? closeCmd() : openCmd();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "f") {
+      e.preventDefault();
+      openCmd();
     } else if (e.key === "/" && !typing) {
       e.preventDefault();
       openCmd();
