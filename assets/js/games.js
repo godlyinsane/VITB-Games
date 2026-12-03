@@ -16,7 +16,7 @@ window.VITB_GAMES = [
 ["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath.",0,0,1],
 ["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"gow-2018"],
 ["ps-12","God of War Ragnarök","s",[A,V],2024,"Fimbulwinter’s end and the battle across all Nine Realms.",0,0,"gow-rag"],
-["ps-13","Uncharted: Drake's Fortune","s",[A,V],2007,"Nathan Drake’s first treasure hunt for El Dorado."],
+["ps-13","Uncharted: Drake's Fortune","s",[A,V],2007,"Nathan Drake’s first treasure hunt for El Dorado.",0,0,1],
 ["ps-14","Uncharted 2: Among Thieves","s",[A,V],2009,"Train-wreck set pieces and the hunt for Shambhala."],
 ["ps-15","Uncharted 3: Drake's Deception","s",[A,V],2011,"Desert survival and the lost city of Ubar."],
 ["ps-16","Uncharted: The Nathan Drake Collection","s",[A,V],2015,"All three classic Nathan Drake adventures in one pack.",3,["Uncharted: Drake's Fortune","Uncharted 2: Among Thieves","Uncharted 3: Drake's Deception"]],
