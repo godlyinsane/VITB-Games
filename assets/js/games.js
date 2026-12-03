@@ -68,7 +68,7 @@ window.VITB_GAMES = [
 ["p-11","God of War","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey."],
 ["p-12","God of War Ragnarök","p",[A,V],2024,"Epic conclusion to the Norse saga with Valhalla DLC."],
 ["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare."],
-["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic."],
+["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic.",0,0,"/assets/covers/p-14.jpg"],
 ["p-15","Kingdom Come: Deliverance","p",[R,O],2018,"Grounded medieval Bohemia RPG with realistic swordplay."],
 ["p-16","Kingdom Come: Deliverance 2","p",[R,O],2025,"Henry’s larger, sharper medieval sequel."],
 ["p-17","Hollow Knight","p",[N,A],2017,"Hand-drawn underground kingdom full of bosses and secrets."],
@@ -184,5 +184,6 @@ window.VITB_GAMES = [
 ["b-39","Uncharted: Legacy of Thieves Collection","b",[A,V],2022,"Uncharted 4: A Thief's End and The Lost Legacy remastered for PC.",2,["Uncharted 4: A Thief's End","Uncharted: The Lost Legacy"]]
 ].map((g) => ({
   id: g[0], title: g[1], category: ({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]], genre: g[3], year: g[4], status: "ready", desc: g[5],
-...(g[6] ? { bundleCount: g[6], includes: g[7] } : {})
+...(g[6] ? { bundleCount: g[6], includes: g[7] } : {}),
+...(g[8] ? { cover: g[8] } : {})
 }));

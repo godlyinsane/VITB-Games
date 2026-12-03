@@ -275,14 +275,17 @@ game.includes.map(escapeHtml).join(" · ") +
 let priceLineHtml=isBundle
 ? '<div class="card-meta"><span>' + game.bundleCount + ' titles</span><span>' + (game.bundleCount > 5 ? '₹150 / game' : '~₹' + perTitle + ' / title') + '</span></div>'
 : '<div class="genre-row">' + game.genre.slice(0, 2).map((g)=>'<span class="chip">' + escapeHtml(g) + "</span>").join("") + "</div>";
-return (
-'<article class="game-card-slot" data-id="' + escapeHtml(game.id) + '">' +
-'<div class="game-card">' +
-'<div class="' + coverClass + '" style="--cover-bg:' + tone.bg + ";--cover-fg:" + tone.fg + ';">' +
+let coverHtml=game.cover
+? '<div class="' + coverClass + ' game-cover--img"><img src="' + escapeHtml(game.cover) + '" alt="' + escapeHtml(game.title) + '" loading="lazy" decoding="async"></div>'
+: '<div class="' + coverClass + '" style="--cover-bg:' + tone.bg + ";--cover-fg:" + tone.fg + ';">' +
 '<svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg>' +
 '<div class="game-cover-top"><span>' + escapeHtml(topLeft) + "</span><span>" + game.year + "</span></div>" +
 '<div class="game-cover-title">' + escapeHtml(game.title) + "</div>" +
-"</div>" +
+"</div>";
+return (
+'<article class="game-card-slot" data-id="' + escapeHtml(game.id) + '">' +
+'<div class="game-card">' +
+coverHtml +
 '<div class="stack-sm" style="flex:1;">' +
 '<h2 class="card-title">' + escapeHtml(game.title) + "</h2>" +
 descHtml +
