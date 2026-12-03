@@ -119,7 +119,7 @@ window.VITB_GAMES = [
 ["p-72","Call of Duty: Modern Warfare II (2022)","p",[S,A],2022,"Task Force 141 cartel and Al-Qatala operations."],
 ["p-73","Call of Duty: Modern Warfare III (2023)","p",[S,A],2023,"Open-combat missions pursuing Vladimir Makarov."],
 ["p-74","Call of Duty: Black Ops 6","p",[S,A],2024,"1991 Gulf War spy thriller with omnimovement."],
-["p-75","Black Myth: Wukong","p",[A,R],2024,"Mythological boss-rush action rooted in Journey to the West."],
+["p-75","Black Myth: Wukong","p",[A,R],2024,"Mythological boss-rush action rooted in Journey to the West.",0,0,1],
 ["p-76","Crimson Desert","p",[A,R],2026,"Cinematic open-world mercenary epic across Pywel.",0,0,"crimson"],
 ["i-01","5D Chess","i",[T,Z],2020,"Chess with multiverse time travel and parallel boards."],
 ["i-02","Blasphemous","i",[N,A],2019,"Brutal pixel-art Metroidvania soaked in dark folklore."],
