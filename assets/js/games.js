@@ -6,7 +6,7 @@ const [A,V,R,O,S,F,T,M,P,H,E,C,U,N,K,Z,G,L,D,I,Y,W]=["Action","Adventure","RPG",
 window.VITB_GAMES = [
 ["ps-01","EA Sports UFC 2","s",[F,P],2016,"Knockout-focused MMA with deep career and custom fighters."],
 ["ps-02","EA Sports UFC 3","s",[F,P],2018,"Fluid striking and G.O.A.T. career mode inside the Octagon."],
-["ps-03","EA Sports UFC 4","s",[F,P],2020,"Backyard brawls, Kumite arenas, and streamlined grappling."],
+["ps-03","EA Sports UFC 4","s",[F,P],2020,"Backyard brawls, Kumite arenas, and streamlined grappling.",0,0,1],
 ["ps-04","Undisputed","s",[F,P],2024,"Authentic pro boxing sim with 70+ licensed fighters."],
 ["ps-05","God of War (2005)","s",[A,V],2005,"Kratos’s original vengeance quest across ancient Greece."],
 ["ps-06","God of War II","s",[A,V],2007,"Titanic boss battles and brutal Blades of Athena combat."],
