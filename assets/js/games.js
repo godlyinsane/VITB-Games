@@ -44,7 +44,7 @@ window.VITB_GAMES = [
 ["l-22","Jurassic Park Evolution 3","l",[M,T],2025,"Expanded prehistoric park builder with new species."],
 ["l-23","Phantom Blade Zero","l",[A,R],2026,"High-speed kung-fu punk action-RPG."],
 ["l-24","Metal Gear Solid Master Collection Vol. 2","l",[E,A],2026,"Classic stealth-action entries remastered for modern PCs."],
-["l-25","EA Sports FC 27","l",[P],2026,"Latest 2026–27 football rosters, tactics, and Career."],
+["l-25","EA Sports FC 27","l",[P],2026,"Latest 2026–27 football rosters, tactics, and Career.",0,0,1],
 ["p-01","Dark Souls","p",[A,R],2018,"The punishing dark-fantasy classic that defined a genre."],
 ["p-02","Hogwarts Legacy","p",[R,O],2023,"Explore 1800s Hogwarts, cast spells, and brew potions."],
 ["p-03","Baldur's Gate 3","p",[R,T],2023,"Deep D&D turn-based RPG with branching story choices."],
