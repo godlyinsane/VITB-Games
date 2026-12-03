@@ -23,8 +23,8 @@ window.VITB_GAMES = [
 ["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus."],
 ["ps-09","God of War: Ghost of Sparta","s",[A,V],2010,"Uncovers Kratos’s past and his search for Deimos."],
 ["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath."],
-["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"/assets/covers/gow-2018.jpg"],
-["ps-12","God of War Ragnarök","s",[A,V],2024,"Fimbulwinter’s end and the battle across all Nine Realms."],
+["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"gow-2018"],
+["ps-12","God of War Ragnarök","s",[A,V],2024,"Fimbulwinter’s end and the battle across all Nine Realms.",0,0,"gow-rag"],
 ["ps-13","Uncharted: Drake's Fortune","s",[A,V],2007,"Nathan Drake’s first treasure hunt for El Dorado."],
 ["ps-14","Uncharted 2: Among Thieves","s",[A,V],2009,"Train-wreck set pieces and the hunt for Shambhala."],
 ["ps-15","Uncharted 3: Drake's Deception","s",[A,V],2011,"Desert survival and the lost city of Ubar."],
@@ -65,8 +65,8 @@ window.VITB_GAMES = [
 ["p-08","Sekiro: Shadows Die Twice","p",[A,R],2019,"Precision katana parrying in Sengoku-era Japan."],
 ["p-09","Horizon Forbidden West","p",[A,O],2024,"Aloy’s journey west battling colossal machines."],
 ["p-10","Horizon Zero Dawn","p",[A,O],2020,"Hunt robotic wildlife in a lush post-apocalyptic world."],
-["p-11","God of War (2018)","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey.",0,0,"/assets/covers/gow-2018.jpg"],
-["p-12","God of War Ragnarök","p",[A,V],2024,"Epic conclusion to the Norse saga with Valhalla DLC."],
+["p-11","God of War (2018)","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey.",0,0,"gow-2018"],
+["p-12","God of War Ragnarök","p",[A,V],2024,"Epic conclusion to the Norse saga with Valhalla DLC.",0,0,"gow-rag"],
 ["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare.",0,0,1],
 ["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic.",0,0,1],
 ["p-15","Kingdom Come: Deliverance","p",[R,O],2018,"Grounded medieval Bohemia RPG with realistic swordplay."],
@@ -185,5 +185,5 @@ window.VITB_GAMES = [
 ].map((g) => ({
   id: g[0], title: g[1], category: ({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]], genre: g[3], year: g[4], status: "ready", desc: g[5],
 ...(g[6] ? { bundleCount: g[6], includes: g[7] } : {}),
-...(g[8]?{cover:g[8]===1?"/assets/covers/"+g[0]+".jpg":g[8]}:{})
+...(g[8]?{cover:"/assets/covers/"+(g[8]===1?g[0]:g[8])+".jpg"}:{})
 }));
