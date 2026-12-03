@@ -13,7 +13,7 @@ window.VITB_GAMES = [
 ["ps-07","God of War: Chains of Olympus","s",[A,V],2008,"Prequel chapter set during Kratos’s years serving the gods.",0,0,1],
 ["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus.",0,0,1],
 ["ps-09","God of War: Ghost of Sparta","s",[A,V],2010,"Uncovers Kratos’s past and his search for Deimos.",0,0,1],
-["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath."],
+["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath.",0,0,1],
 ["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"gow-2018"],
 ["ps-12","God of War Ragnarök","s",[A,V],2024,"Fimbulwinter’s end and the battle across all Nine Realms.",0,0,"gow-rag"],
 ["ps-13","Uncharted: Drake's Fortune","s",[A,V],2007,"Nathan Drake’s first treasure hunt for El Dorado."],
