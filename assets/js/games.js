@@ -11,7 +11,7 @@ window.VITB_GAMES = [
 ["ps-05","God of War (2005)","s",[A,V],2005,"Kratos’s original vengeance quest across ancient Greece."],
 ["ps-06","God of War II","s",[A,V],2007,"Titanic boss battles and brutal Blades of Athena combat."],
 ["ps-07","God of War: Chains of Olympus","s",[A,V],2008,"Prequel chapter set during Kratos’s years serving the gods."],
-["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus."],
+["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus.",0,0,1],
 ["ps-09","God of War: Ghost of Sparta","s",[A,V],2010,"Uncovers Kratos’s past and his search for Deimos."],
 ["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath."],
 ["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"gow-2018"],
