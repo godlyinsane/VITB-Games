@@ -23,7 +23,7 @@ window.VITB_GAMES = [
 ["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus."],
 ["ps-09","God of War: Ghost of Sparta","s",[A,V],2010,"Uncovers Kratos’s past and his search for Deimos."],
 ["ps-10","God of War: Ascension","s",[A,V],2013,"Origin story breaking the Furies’ blood oath."],
-["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard."],
+["ps-11","God of War (2018)","s",[A,V],2018,"Norse reinvention following Kratos and Atreus across Midgard.",0,0,"/assets/covers/gow-2018.jpg"],
 ["ps-12","God of War Ragnarök","s",[A,V],2024,"Fimbulwinter’s end and the battle across all Nine Realms."],
 ["ps-13","Uncharted: Drake's Fortune","s",[A,V],2007,"Nathan Drake’s first treasure hunt for El Dorado."],
 ["ps-14","Uncharted 2: Among Thieves","s",[A,V],2009,"Train-wreck set pieces and the hunt for Shambhala."],
@@ -61,14 +61,14 @@ window.VITB_GAMES = [
 ["p-04","Watch Dogs","p",[O,A],2014,"Hack Chicago’s ctOS grid as vigilante Aiden Pearce."],
 ["p-05","Watch Dogs 2","p",[O,A],2016,"Sunny San Francisco hacking sandbox with DedSec."],
 ["p-06","Watch Dogs: Legion","p",[O,A],2020,"Recruit and play as anyone across near-future London."],
-["p-07","Ghost of Tsushima","p",[A,V],2024,"Samurai stealth and swordplay on 13th-century Tsushima.",0,0,"/assets/covers/p-07.jpg"],
+["p-07","Ghost of Tsushima","p",[A,V],2024,"Samurai stealth and swordplay on 13th-century Tsushima.",0,0,1],
 ["p-08","Sekiro: Shadows Die Twice","p",[A,R],2019,"Precision katana parrying in Sengoku-era Japan."],
 ["p-09","Horizon Forbidden West","p",[A,O],2024,"Aloy’s journey west battling colossal machines."],
 ["p-10","Horizon Zero Dawn","p",[A,O],2020,"Hunt robotic wildlife in a lush post-apocalyptic world."],
-["p-11","God of War","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey."],
+["p-11","God of War (2018)","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey.",0,0,"/assets/covers/gow-2018.jpg"],
 ["p-12","God of War Ragnarök","p",[A,V],2024,"Epic conclusion to the Norse saga with Valhalla DLC."],
-["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare.",0,0,"/assets/covers/p-13.jpg"],
-["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic.",0,0,"/assets/covers/p-14.jpg"],
+["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare.",0,0,1],
+["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic.",0,0,1],
 ["p-15","Kingdom Come: Deliverance","p",[R,O],2018,"Grounded medieval Bohemia RPG with realistic swordplay."],
 ["p-16","Kingdom Come: Deliverance 2","p",[R,O],2025,"Henry’s larger, sharper medieval sequel."],
 ["p-17","Hollow Knight","p",[N,A],2017,"Hand-drawn underground kingdom full of bosses and secrets."],
@@ -185,5 +185,5 @@ window.VITB_GAMES = [
 ].map((g) => ({
   id: g[0], title: g[1], category: ({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]], genre: g[3], year: g[4], status: "ready", desc: g[5],
 ...(g[6] ? { bundleCount: g[6], includes: g[7] } : {}),
-...(g[8] ? { cover: g[8] } : {})
+...(g[8]?{cover:g[8]===1?"/assets/covers/"+g[0]+".jpg":g[8]}:{})
 }));
