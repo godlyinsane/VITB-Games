@@ -8,7 +8,7 @@ window.VITB_GAMES = [
 ["ps-02","EA Sports UFC 3","s",[F,P],2018,"Fluid striking and G.O.A.T. career mode inside the Octagon."],
 ["ps-03","EA Sports UFC 4","s",[F,P],2020,"Backyard brawls, Kumite arenas, and streamlined grappling.",0,0,1],
 ["ps-04","Undisputed","s",[F,P],2024,"Authentic pro boxing sim with 70+ licensed fighters."],
-["ps-05","God of War (2005)","s",[A,V],2005,"Kratos’s original vengeance quest across ancient Greece."],
+["ps-05","God of War (2005)","s",[A,V],2005,"Kratos’s original vengeance quest across ancient Greece.",0,0,1],
 ["ps-06","God of War II","s",[A,V],2007,"Titanic boss battles and brutal Blades of Athena combat.",0,0,1],
 ["ps-07","God of War: Chains of Olympus","s",[A,V],2008,"Prequel chapter set during Kratos’s years serving the gods."],
 ["ps-08","God of War III","s",[A,V],2010,"The explosive siege of Mount Olympus and Zeus.",0,0,1],
