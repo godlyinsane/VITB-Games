@@ -31,7 +31,7 @@ window.VITB_GAMES = [
 ["l-08","Assassin's Creed: Shadows","l",[A,O],2025,"Feudal Japan stealth and samurai combat as Naoe and Yasuke."],
 ["l-10","Borderlands 4","l",[S,R],2025,"Co-op looter-shooter mayhem on a brand-new planet."],
 ["l-11","EA Sports F1 25","l",[C,P],2025,"Official 2025 Formula 1 grid, career, and handling."],
-["l-12","EA Sports FC 26","l",[P],2025,"2025–26 football season with Career and Kick-Off modes."],
+["l-12","EA Sports FC 26","l",[P],2025,"2025–26 football season with Career and Kick-Off modes.",0,0,1],
 ["l-13","Mortal Kombat 1","l",[F,A],2023,"Reborn MK universe featuring Kameo fighter assists.",0,0,1],
 ["l-14","Stellar Blade","l",[A,V],2025,"Fast parry-driven sci-fi action on ruined Earth."],
 ["l-15","Anno 117: Pax Romana","l",[T,M],2025,"Build and govern provinces across the Roman Empire."],
