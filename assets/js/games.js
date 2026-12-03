@@ -27,7 +27,7 @@ window.VITB_GAMES = [
 ["l-04","Resident Evil: Requiem","l",[H,A],2026,"Dual-perspective survival horror with Grace and Leon."],
 ["l-05","Pragmata","l",[A,V],2026,"Sci-fi lunar action-adventure from Capcom."],
 ["l-06","Crimson Desert","l",[A,R],2026,"Cinematic open-world mercenary epic across Pywel."],
-["l-07","WWE 2K26","l",[P,F],2026,"Updated WWE roster, Showcase, and Universe modes."],
+["l-07","WWE 2K26","l",[P,F],2026,"Updated WWE roster, Showcase, and Universe modes.",0,0,1],
 ["l-08","Assassin's Creed: Shadows","l",[A,O],2025,"Feudal Japan stealth and samurai combat as Naoe and Yasuke."],
 ["l-10","Borderlands 4","l",[S,R],2025,"Co-op looter-shooter mayhem on a brand-new planet."],
 ["l-11","EA Sports F1 25","l",[C,P],2025,"Official 2025 Formula 1 grid, career, and handling."],
