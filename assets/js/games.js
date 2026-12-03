@@ -77,7 +77,7 @@ window.VITB_GAMES = [
 ["p-20","The Last of Us Part II","p",[A,V],2025,"Ellie and Abby’s intense Seattle revenge chapter."],
 ["p-21","Cyberpunk 2077","p",[R,O],2020,"First-person merc RPG across neon-lit Night City."],
 ["p-22","The Witcher 3: Wild Hunt","p",[R,O],2015,"Geralt’s monster-hunting epic with both expansions."],
-["p-23","Forza Horizon 5","p",[C,O],2021,"Hundreds of cars tearing across Mexico’s biomes."],
+["p-23","Forza Horizon 5","p",[C,O],2021,"Hundreds of cars tearing across Mexico’s biomes.",0,0,1],
 ["p-24","Forza Horizon 4","p",[C,O],2021,"Dynamic four-season open-world racing in Britain."],
 ["p-25","Jurassic World Evolution","p",[M,T],2018,"Build and run Isla Nublar’s dinosaur theme park."],
 ["p-26","Metal Gear Solid V: The Phantom Pain","p",[E,A],2015,"Open-world tactical espionage in Afghanistan and Africa."],
