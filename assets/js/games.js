@@ -21,7 +21,7 @@ window.VITB_GAMES = [
 ["ps-15","Uncharted 3: Drake's Deception","s",[A,V],2011,"Desert survival and the lost city of Ubar."],
 ["ps-16","Uncharted: The Nathan Drake Collection","s",[A,V],2015,"All three classic Nathan Drake adventures in one pack.",3,["Uncharted: Drake's Fortune","Uncharted 2: Among Thieves","Uncharted 3: Drake's Deception"]],
 ["ps-17","Bloodborne","s",[A,R],2015,"Gothic trick-weapon combat through cursed Yharnam."],
-["l-01","Forza Horizon 6","l",[C,O],2026,"Next-gen open-world Horizon Festival racing."],
+["l-01","Forza Horizon 6","l",[C,O],2026,"Next-gen open-world Horizon Festival racing.",0,0,1],
 ["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth.",0,0,1],
 ["l-03","007 First Light","l",[A,E],2026,"James Bond origin story with espionage and gadgets.",0,0,1],
 ["l-04","Resident Evil: Requiem","l",[H,A],2026,"Dual-perspective survival horror with Grace and Leon."],
