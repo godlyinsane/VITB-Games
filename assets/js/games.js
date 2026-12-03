@@ -25,7 +25,7 @@ window.VITB_GAMES = [
 ["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth.",0,0,1],
 ["l-03","007 First Light","l",[A,E],2026,"James Bond origin story with espionage and gadgets.",0,0,1],
 ["l-04","Resident Evil: Requiem","l",[H,A],2026,"Dual-perspective survival horror with Grace and Leon."],
-["l-05","Pragmata","l",[A,V],2026,"Sci-fi lunar action-adventure from Capcom."],
+["l-05","Pragmata","l",[A,V],2026,"Sci-fi lunar action-adventure from Capcom.",0,0,1],
 ["l-06","Crimson Desert","l",[A,R],2026,"Cinematic open-world mercenary epic across Pywel.",0,0,"crimson"],
 ["l-07","WWE 2K26","l",[P,F],2026,"Updated WWE roster, Showcase, and Universe modes.",0,0,1],
 ["l-08","Assassin's Creed: Shadows","l",[A,O],2025,"Feudal Japan stealth and samurai combat as Naoe and Yasuke."],
