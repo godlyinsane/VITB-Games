@@ -61,7 +61,7 @@ window.VITB_GAMES = [
 ["p-04","Watch Dogs","p",[O,A],2014,"Hack Chicago’s ctOS grid as vigilante Aiden Pearce."],
 ["p-05","Watch Dogs 2","p",[O,A],2016,"Sunny San Francisco hacking sandbox with DedSec."],
 ["p-06","Watch Dogs: Legion","p",[O,A],2020,"Recruit and play as anyone across near-future London."],
-["p-07","Ghost of Tsushima","p",[A,V],2024,"Samurai stealth and swordplay on 13th-century Tsushima."],
+["p-07","Ghost of Tsushima","p",[A,V],2024,"Samurai stealth and swordplay on 13th-century Tsushima.",0,0,"/assets/covers/p-07.jpg"],
 ["p-08","Sekiro: Shadows Die Twice","p",[A,R],2019,"Precision katana parrying in Sengoku-era Japan."],
 ["p-09","Horizon Forbidden West","p",[A,O],2024,"Aloy’s journey west battling colossal machines."],
 ["p-10","Horizon Zero Dawn","p",[A,O],2020,"Hunt robotic wildlife in a lush post-apocalyptic world."],
