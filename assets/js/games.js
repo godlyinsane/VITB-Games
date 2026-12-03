@@ -29,7 +29,6 @@ window.VITB_GAMES = [
 ["l-06","Crimson Desert","l",[A,R],2026,"Cinematic open-world mercenary epic across Pywel."],
 ["l-07","WWE 2K26","l",[P,F],2026,"Updated WWE roster, Showcase, and Universe modes."],
 ["l-08","Assassin's Creed: Shadows","l",[A,O],2025,"Feudal Japan stealth and samurai combat as Naoe and Yasuke."],
-["l-09","Black Myth: Wukong","l",[A,R],2024,"Mythological boss-rush action rooted in Journey to the West."],
 ["l-10","Borderlands 4","l",[S,R],2025,"Co-op looter-shooter mayhem on a brand-new planet."],
 ["l-11","EA Sports F1 25","l",[C,P],2025,"Official 2025 Formula 1 grid, career, and handling."],
 ["l-12","EA Sports FC 26","l",[P],2025,"2025–26 football season with Career and Kick-Off modes."],
