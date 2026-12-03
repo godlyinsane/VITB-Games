@@ -30,23 +30,16 @@ b.setAttribute("aria-pressed", String(b === btn));
 update(true);
 });
 }
-function getFiltered() {
-const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-const sort = sortSelect ? sortSelect.value : "default";
-let list = baseGames.filter((g) => {
-const genreOk = activeGenre === "All" || g.genre.includes(activeGenre);
-if (!genreOk) return false;
-if (!q) return true;
-const hay = (g.title + " " + g.genre.join(" ") + " " + (g.desc || "") + " " + (g.includes ? g.includes.join(" ") : "")).toLowerCase();
-return hay.includes(q);
+function getFiltered(){
+const q=(searchInput?searchInput.value:"").trim().toLowerCase(),sort=sortSelect?sortSelect.value:"default";
+let list=baseGames.filter(g=>{
+if(activeGenre!=="All"&&!g.genre.includes(activeGenre))return false;
+if(!q)return true;
+return(g.title+" "+g.genre.join(" ")+" "+(g.desc||"")+" "+(g.includes?g.includes.join(" "):"")).toLowerCase().includes(q);
 });
-if (sort === "title-asc") {
-list = list.slice().sort((a, b) => a.title.localeCompare(b.title));
-} else if (sort === "year-desc") {
-list = list.slice().sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
-} else if (sort === "year-asc") {
-list = list.slice().sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
-}
+if(sort==="title-asc")list=list.slice().sort((a,b)=>a.title.localeCompare(b.title));
+else if(sort==="year-desc")list=list.slice().sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title));
+else if(sort==="year-asc")list=list.slice().sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
 return list;
 }
 function update(animateFlip) {

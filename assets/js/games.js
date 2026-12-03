@@ -4,7 +4,7 @@ window.VITB_HASH_COVER=function(t){let h=2166136261;for(let i=0;i<t.length;i++){
 window.VITB_WA_URL=function(t){return"https://wa.me/"+window.VITB_WHATSAPP+"?text="+encodeURIComponent("Hi, I'd like to order "+t);};
 const [A,V,R,O,S,F,T,M,P,H,E,C,U,N,K,Z,G,L,D,I,Y,W]=["Action","Adventure","RPG","Open World","Shooter","Fighting","Strategy","Simulation","Sports","Horror","Stealth","Racing","Survival","Metroidvania","Roguelike","Puzzle","Programming","Platformer","Indie","Casual","Co-op","Narrative"];
 window.VITB_GAMES = [
-["ps-01","EA Sports UFC 2","s",[F,P],2016,"Knockout-focused MMA with deep career and custom fighters."],
+["ps-01","EA Sports UFC 2","s",[F,P],2016,"Knockout-focused MMA with deep career and custom fighters.",0,0,1],
 ["ps-02","EA Sports UFC 3","s",[F,P],2018,"Fluid striking and G.O.A.T. career mode inside the Octagon."],
 ["ps-03","EA Sports UFC 4","s",[F,P],2020,"Backyard brawls, Kumite arenas, and streamlined grappling.",0,0,1],
 ["ps-04","Undisputed","s",[F,P],2024,"Authentic pro boxing sim with 70+ licensed fighters."],
