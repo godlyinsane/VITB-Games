@@ -67,7 +67,7 @@ window.VITB_GAMES = [
 ["p-10","Horizon Zero Dawn","p",[A,O],2020,"Hunt robotic wildlife in a lush post-apocalyptic world."],
 ["p-11","God of War","p",[A,V],2022,"Leviathan Axe combat and father-son Norse odyssey."],
 ["p-12","God of War Ragnarök","p",[A,V],2024,"Epic conclusion to the Norse saga with Valhalla DLC."],
-["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare."],
+["p-13","Red Dead Redemption","p",[O,A],2024,"John Marston’s frontier hunt plus Undead Nightmare.",0,0,"/assets/covers/p-13.jpg"],
 ["p-14","Red Dead Redemption 2","p",[O,V],2019,"Arthur Morgan’s sprawling 1899 outlaw epic.",0,0,"/assets/covers/p-14.jpg"],
 ["p-15","Kingdom Come: Deliverance","p",[R,O],2018,"Grounded medieval Bohemia RPG with realistic swordplay."],
 ["p-16","Kingdom Come: Deliverance 2","p",[R,O],2025,"Henry’s larger, sharper medieval sequel."],
