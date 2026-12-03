@@ -19,18 +19,7 @@ g.genre.forEach((gen) => {
 if (!genres.includes(gen)) genres.push(gen);
 });
 });
-chipsWrap.innerHTML = genres
-.map(
-(gen) =>
-'<button type="button" class="filter-chip" data-genre="' +
-window.VITB_ESCAPE(gen) +
-'" aria-pressed="' +
-(gen === "All" ? "true" : "false") +
-'">' +
-window.VITB_ESCAPE(gen) +
-"</button>"
-)
-.join("");
+chipsWrap.innerHTML=genres.map(g=>'<button type="button" class="filter-chip" data-genre="'+window.VITB_ESCAPE(g)+'" aria-pressed="'+(g==="All")+'">'+window.VITB_ESCAPE(g)+"</button>").join("");
 chipsWrap.addEventListener("click", (e) => {
 const btn = e.target.closest("[data-genre]");
 if (!btn) return;

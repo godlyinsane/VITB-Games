@@ -1,16 +1,7 @@
-window.VITB_WHATSAPP = "918359905202";
+window.VITB_WHATSAPP="918359905202";
 window.VITB_COVER_PALETTE=[{bg:"#D8CFC2",fg:"#121210"},{bg:"#CBB0A1",fg:"#121210"},{bg:"#BFC5B7",fg:"#121210"},{bg:"#B8BCC0",fg:"#121210"},{bg:"#D9C9A8",fg:"#121210"},{bg:"#322E29",fg:"#F3F0E8"},{bg:"#2C342B",fg:"#F3F0E8"},{bg:"#352E32",fg:"#F3F0E8"},{bg:"#463B30",fg:"#F3F0E8"},{bg:"#242628",fg:"#F3F0E8"}];
-window.VITB_HASH_COVER = function (title) {
-  let h = 2166136261;
-  for (let i = 0; i < title.length; i++) {
-    h ^= title.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return window.VITB_COVER_PALETTE[(h >>> 0) % window.VITB_COVER_PALETTE.length];
-};
-window.VITB_WA_URL = function (title) {
-  return "https://wa.me/" + window.VITB_WHATSAPP + "?text=" + encodeURIComponent("Hi, I'd like to order " + title);
-};
+window.VITB_HASH_COVER=function(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return window.VITB_COVER_PALETTE[(h>>>0)%window.VITB_COVER_PALETTE.length];};
+window.VITB_WA_URL=function(t){return"https://wa.me/"+window.VITB_WHATSAPP+"?text="+encodeURIComponent("Hi, I'd like to order "+t);};
 const [A,V,R,O,S,F,T,M,P,H,E,C,U,N,K,Z,G,L,D,I,Y,W]=["Action","Adventure","RPG","Open World","Shooter","Fighting","Strategy","Simulation","Sports","Horror","Stealth","Racing","Survival","Metroidvania","Roguelike","Puzzle","Programming","Platformer","Indie","Casual","Co-op","Narrative"];
 window.VITB_GAMES = [
 ["ps-01","EA Sports UFC 2","s",[F,P],2016,"Knockout-focused MMA with deep career and custom fighters."],
@@ -129,6 +120,8 @@ window.VITB_GAMES = [
 ["p-72","Call of Duty: Modern Warfare II (2022)","p",[S,A],2022,"Task Force 141 cartel and Al-Qatala operations."],
 ["p-73","Call of Duty: Modern Warfare III (2023)","p",[S,A],2023,"Open-combat missions pursuing Vladimir Makarov."],
 ["p-74","Call of Duty: Black Ops 6","p",[S,A],2024,"1991 Gulf War spy thriller with omnimovement."],
+["p-75","Black Myth: Wukong","p",[A,R],2024,"Mythological boss-rush action rooted in Journey to the West."],
+["p-76","Crimson Desert","p",[A,R],2026,"Cinematic open-world mercenary epic across Pywel."],
 ["i-01","5D Chess","i",[T,Z],2020,"Chess with multiverse time travel and parallel boards."],
 ["i-02","Blasphemous","i",[N,A],2019,"Brutal pixel-art Metroidvania soaked in dark folklore."],
 ["i-03","Dead Cells","i",[K,N],2018,"Fast roguevania combat with dozens of weapon builds."],
@@ -182,8 +175,4 @@ window.VITB_GAMES = [
 ["b-37","Street Fighter Complete Bundle","b",[F,A],2023,"From arcade roots to Street Fighter 6 in one pack.",4,["30th Anniversary Collection","Ultra SF IV","SFV Champion Edition","Street Fighter 6"]],
 ["b-38","Call of Duty Complete Bundle","b",[S,A],2024,"All 19 mainline PC Call of Duty campaigns from 2003 to Black Ops 6.",19,["CoD 1 & 2","MW Trilogy","World at War","Black Ops 1–6","WWII","MW Reboot Trilogy"]],
 ["b-39","Uncharted: Legacy of Thieves Collection","b",[A,V],2022,"Uncharted 4: A Thief's End and The Lost Legacy remastered for PC.",2,["Uncharted 4: A Thief's End","Uncharted: The Lost Legacy"]]
-].map((g) => ({
-  id: g[0], title: g[1], category: ({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]], genre: g[3], year: g[4], status: "ready", desc: g[5],
-...(g[6] ? { bundleCount: g[6], includes: g[7] } : {}),
-...(g[8]?{cover:"/assets/covers/"+(g[8]===1?g[0]:g[8])+".jpg"}:{})
-}));
+].map(g=>({id:g[0],title:g[1],category:({s:"ps-exclusives",l:"latest",p:"popular",i:"indie",b:"bundles"})[g[2]],genre:g[3],year:g[4],status:"ready",desc:g[5],...(g[6]?{bundleCount:g[6],includes:g[7]}:{}),...(g[8]?{cover:"/assets/covers/"+(g[8]===1?g[0]:g[8])+".jpg"}:{})}));
