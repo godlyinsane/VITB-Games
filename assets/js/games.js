@@ -22,7 +22,7 @@ window.VITB_GAMES = [
 ["ps-16","Uncharted: The Nathan Drake Collection","s",[A,V],2015,"All three classic Nathan Drake adventures in one pack.",3,["Uncharted: Drake's Fortune","Uncharted 2: Among Thieves","Uncharted 3: Drake's Deception"]],
 ["ps-17","Bloodborne","s",[A,R],2015,"Gothic trick-weapon combat through cursed Yharnam."],
 ["l-01","Forza Horizon 6","l",[C,O],2026,"Next-gen open-world Horizon Festival racing."],
-["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth."],
+["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth.",0,0,1],
 ["l-03","007 First Light","l",[A,E],2026,"James Bond origin story with espionage and gadgets."],
 ["l-04","Resident Evil: Requiem","l",[H,A],2026,"Dual-perspective survival horror with Grace and Leon."],
 ["l-05","Pragmata","l",[A,V],2026,"Sci-fi lunar action-adventure from Capcom."],
