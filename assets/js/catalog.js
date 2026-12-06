@@ -38,7 +38,7 @@ if(!q)return true;
 return(g.title+" "+g.genre.join(" ")+" "+(g.desc||"")+" "+(g.includes?g.includes.join(" "):"")).toLowerCase().includes(q);
 });
 if(sort==="title-asc")list=list.slice().sort((a,b)=>a.title.localeCompare(b.title));
-else if(sort==="year-desc")list=list.slice().sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title));
+else if(sort==="year-desc")list=list.slice().sort((a,b)=>(b.id==="p-77"||b.id==="l-26")-(a.id==="p-77"||a.id==="l-26")||b.year-a.year||a.title.localeCompare(b.title));
 else if(sort==="year-asc")list=list.slice().sort((a,b)=>a.year-b.year||a.title.localeCompare(b.title));
 return list;
 }
