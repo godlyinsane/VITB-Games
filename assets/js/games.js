@@ -118,6 +118,7 @@ window.VITB_GAMES = [
 ["p-74","Call of Duty: Black Ops 6","p",[S,A],2024,"1991 Gulf War spy thriller with omnimovement."],
 ["p-75","Black Myth: Wukong","p",[A,R],2024,"Mythological boss-rush action rooted in Journey to the West."],
 ["p-76","Crimson Desert","p",[A,R],2026,"Cinematic open-world mercenary epic across Pywel."],
+["p-77","Grand Theft Auto VI","p",[O,A],2026,"Lucia and Jason’s Vice City & Leonida heist epic."],
 ["i-01","5D Chess","i",[T,Z],2020,"Chess with multiverse time travel and parallel boards."],
 ["i-02","Blasphemous","i",[N,A],2019,"Brutal pixel-art Metroidvania soaked in dark folklore."],
 ["i-03","Dead Cells","i",[K,N],2018,"Fast roguevania combat with dozens of weapon builds."],

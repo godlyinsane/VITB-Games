@@ -284,7 +284,7 @@ let coverHtml=game.cover
 "</div>";
 return (
 '<article class="game-card-slot" data-id="' + escapeHtml(game.id) + '">' +
-'<div class="game-card">' +
+'<div class="game-card' + (game.id==="p-77"?" game-card--gtavi":"") + '">' +
 coverHtml +
 '<div class="stack-sm" style="flex:1;">' +
 '<h2 class="card-title">' + escapeHtml(game.title) + "</h2>" +

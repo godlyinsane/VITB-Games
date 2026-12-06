@@ -1163,6 +1163,7 @@
 
   .game-cover--img {
     padding: 0;
+    border: none;
   }
 
   .game-cover--img img {
@@ -1170,6 +1171,56 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  /* Special Vice City Neon Aura for GTA VI (p-77) */
+  @keyframes gtavi-border-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes gtavi-sweep {
+    0% { transform: translateX(-140%) skewX(-18deg); }
+    45%, 100% { transform: translateX(220%) skewX(-18deg); }
+  }
+
+  .game-card--gtavi {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(125deg, #ff4d94, #ff9933, #2de2e6, #ff4d94) border-box;
+    background-size: 100% 100%, 260% 260%;
+    animation: gtavi-border-shift 5s ease infinite;
+    box-shadow: 0 0 24px -6px rgba(255, 77, 148, 0.38), 0 0 18px -8px rgba(45, 226, 230, 0.32);
+  }
+
+  .game-card--gtavi .game-cover--img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), rgba(45, 226, 230, 0.16), transparent);
+    pointer-events: none;
+    animation: gtavi-sweep 4.5s ease-in-out infinite;
+  }
+
+  .game-card--gtavi .card-title {
+    background: linear-gradient(90deg, #ff7eb6, #ffb36b, #6ef3f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .game-card--gtavi .status-dot {
+    background-color: #ff4d94;
+    box-shadow: 0 0 8px #ff4d94;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .game-card--gtavi,
+    .game-card--gtavi .game-cover--img::after {
+      animation: none;
+    }
   }
 
   .game-cover-grain {
