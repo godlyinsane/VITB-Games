@@ -2,7 +2,7 @@
 "use strict";
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,games=window.VITB_GAMES||[],stackTiles=document.querySelectorAll(".hero-stack .stack-tile");
 if(stackTiles.length&&games.length){
-const pool=games.filter(g=>g.cover),picks=[];
+const pool=games.filter(g=>g.cover&&!g.bundleCount),picks=[];
 while(picks.length<stackTiles.length&&pool.length)picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
 stackTiles.forEach((tile,i)=>{
 const g=picks[i];if(!g)return;
