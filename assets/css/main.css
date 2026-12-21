@@ -739,7 +739,7 @@
 
   .game-modal {
     width: 100%;
-    max-inline-size: 520px;
+    max-inline-size: 580px;
     max-block-size: 90dvh;
     overflow-y: auto;
     background-color: var(--surface-raised);
@@ -759,12 +759,38 @@
     transform: translateY(0) scale(1);
   }
 
+  .modal-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .modal-cover {
+    width: 92px;
+    aspect-ratio: 2 / 3;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: var(--surface);
+  }
+
+  .modal-cover--bundle {
+    width: 136px;
+    aspect-ratio: 16 / 10;
+  }
+
   .modal-specs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     padding-block: 0.875rem;
     border-block: 1px solid var(--border);
+  }
+
+  @media (min-width: 520px) {
+    .modal-specs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .game-card {

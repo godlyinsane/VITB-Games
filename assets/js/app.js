@@ -171,55 +171,61 @@ closeGameModal();
 setSheet(false);
 }
 });
-let modalEl = null;
+let modalEl=null,detailsCache=null,detailsReq=null;
+function loadDetails(){
+if(detailsCache)return Promise.resolve(detailsCache);
+if(!detailsReq)detailsReq=fetch("/assets/data/details.json").then(r=>r.ok?r.json():{}).then(d=>(detailsCache=d)).catch(()=>({}));
+return detailsReq;
+}
 function ensureModal(){
-if (modalEl) return modalEl;
-modalEl = document.createElement("div");
-modalEl.className = "game-modal-backdrop";
-modalEl.setAttribute("data-open", "false");
-modalEl.setAttribute("aria-hidden", "true");
-modalEl.setAttribute("role", "dialog");
-modalEl.setAttribute("aria-modal", "true");
-modalEl.innerHTML = '<div class="game-modal" id="game-modal-card"></div>';
+if(modalEl)return modalEl;
+modalEl=document.createElement("div");
+modalEl.className="game-modal-backdrop";
+modalEl.setAttribute("data-open","false");
+modalEl.setAttribute("aria-hidden","true");
+modalEl.setAttribute("role","dialog");
+modalEl.setAttribute("aria-modal","true");
+modalEl.innerHTML='<div class="game-modal" id="game-modal-card"></div>';
 document.body.appendChild(modalEl);
-modalEl.addEventListener("click",(e)=>{
-if (e.target === modalEl || e.target.closest("[data-modal-close]")) closeGameModal();
-});
+modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest("[data-modal-close]"))closeGameModal();});
 return modalEl;
 }
 function closeGameModal(){
-if (!modalEl) return;
-modalEl.setAttribute("data-open", "false");
-modalEl.setAttribute("aria-hidden", "true");
+if(!modalEl)return;
+modalEl.setAttribute("data-open","false");
+modalEl.setAttribute("aria-hidden","true");
+}
+function renderModalBody(m,g){
+let isB=Boolean(g.bundleCount),perTitle=isB?(g.bundleCount>5?150:Math.round(600/g.bundleCount)):null;
+let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"On request"})[g.category]||"Ready";
+let det=(detailsCache&&detailsCache[g.id])||null;
+let sz=det?det[0]:"—",story=det?det[1]:(g.desc||"");
+let cov=g.cover?'<img class="modal-cover'+(isB?" modal-cover--bundle":"")+'" src="'+escapeHtml(g.cover)+'" alt="'+escapeHtml(g.title)+'">':"";
+m.querySelector("#game-modal-card").innerHTML=
+'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">'+
+'<div class="modal-hero">'+cov+
+'<div><div class="eyebrow">'+escapeHtml(g.category)+(isB?" · "+g.bundleCount+" titles":"")+'</div><h2 style="font-size:1.375rem;line-height:1.15;letter-spacing:-0.02em;margin-block-start:0.2rem;">'+escapeHtml(g.title)+'</h2><p style="font-size:0.8125rem;color:var(--text-muted);margin-block-start:0.35rem;">Tested on 10+ campus laptops · Zero Wi-Fi needed</p></div></div>'+
+'<button type="button" class="icon-btn" data-modal-close aria-label="Close details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+'<div><div class="eyebrow" style="margin-block-end:0.3rem;">Story &amp; Overview</div><p style="color:var(--text-muted);font-size:0.9375rem;line-height:1.55;">'+escapeHtml(story)+"</p></div>"+
+(isB&&g.includes?'<p style="font-size:0.875rem;line-height:1.5;"><strong>Includes:</strong> '+g.includes.map(escapeHtml).join(" · ")+"</p>":"")+
+'<div class="modal-specs"><div><div class="eyebrow">Size</div><div class="mono" style="font-size:0.8125rem;">'+escapeHtml(sz)+'</div></div><div><div class="eyebrow">Release</div><div class="mono" style="font-size:0.8125rem;">'+g.year+'</div></div><div><div class="eyebrow">Transfer</div><div style="font-size:0.8125rem;">Fast SSD</div></div><div><div class="eyebrow">Price</div><div class="mono" style="font-size:0.8125rem;">'+tier+"</div></div></div>"+
+'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">'+
+'<div class="genre-row">'+g.genre.map(x=>'<span class="chip">'+escapeHtml(x)+"</span>").join("")+"</div>"+
+'<span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Activated in person</span></div>'+
+'<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-block-start:0.25rem;">'+
+'<a class="btn btn--primary" style="flex:1;" href="'+window.VITB_WA_URL(g.title)+'" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'+
+'<a class="btn btn--ghost" href="/games/'+g.category+'/">View shelf</a></div>';
 }
 function openGameModal(id){
-let g=(window.VITB_GAMES || []).find((x)=>x.id === id);
-if (!g) return;
+let g=(window.VITB_GAMES||[]).find(x=>x.id===id);
+if(!g)return;
 let m=ensureModal();
-let tone=window.VITB_HASH_COVER(g.title);
-let isB=Boolean(g.bundleCount);
-let perTitle=isB ? (g.bundleCount > 5 ? 150 : Math.round(600 / g.bundleCount)) : null;
-let tier=isB ? (g.bundleCount > 5 ? "₹150 / game" : "Up to ₹600 (~₹" + perTitle + "/title)") : ({ latest: "Up to ₹500", popular: "Up to ₹300", indie: "₹100", "ps-exclusives": "On request" })[g.category] || "Ready";
-let extra=isB ? " Includes all " + g.bundleCount + " titles, tested on 10+ campus laptops." : " Clean official files tested on 10+ campus laptops—zero Wi-Fi needed.";
-m.querySelector("#game-modal-card").innerHTML =
-'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">' +
-'<div style="display:flex;align-items:center;gap:0.875rem;">' +
-'<span style="width:40px;height:54px;border-radius:8px;background:' + tone.bg + ";color:" + tone.fg + ';display:grid;place-items:center;font-family:var(--font-mono);font-size:0.6875rem;flex-shrink:0;">' + g.year + "</span>" +
-'<div><div class="eyebrow">' + escapeHtml(g.category) + (isB ? " · " + g.bundleCount + " titles" : "") + '</div><h2 style="font-size:1.375rem;line-height:1.15;letter-spacing:-0.02em;margin-block-start:0.15rem;">' + escapeHtml(g.title) + "</h2></div></div>" +
-'<button type="button" class="icon-btn" data-modal-close aria-label="Close details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-'<p style="color:var(--text-muted);font-size:0.9375rem;line-height:1.55;">' + escapeHtml((g.desc || "") + extra) + "</p>" +
-(isB && g.includes ? '<p style="font-size:0.875rem;line-height:1.5;"><strong>Includes:</strong> ' + g.includes.map(escapeHtml).join(" · ") + "</p>" : "") +
-'<div class="modal-specs"><div><div class="eyebrow">Source</div><div style="font-size:0.8125rem;">Steam / Official</div></div><div><div class="eyebrow">Transfer</div><div style="font-size:0.8125rem;">Fast SSD</div></div><div><div class="eyebrow">Price</div><div class="mono" style="font-size:0.8125rem;">' + tier + "</div></div></div>" +
-'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">' +
-'<div class="genre-row">' + g.genre.map((x)=>'<span class="chip">' + escapeHtml(x) + "</span>").join("") + "</div>" +
-'<span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Activated in person</span></div>' +
-'<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-block-start:0.25rem;">' +
-'<a class="btn btn--primary" style="flex:1;" href="' + window.VITB_WA_URL(g.title) + '" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>' +
-'<a class="btn btn--ghost" href="/games/' + g.category + '/">View shelf</a></div>';
-m.setAttribute("data-open", "true");
-m.setAttribute("aria-hidden", "false");
+renderModalBody(m,g);
+m.setAttribute("data-open","true");
+m.setAttribute("aria-hidden","false");
 let closeBtn=m.querySelector("[data-modal-close]");
-if (closeBtn) closeBtn.focus();
+if(closeBtn)closeBtn.focus();
+if(!detailsCache)loadDetails().then(()=>{if(modalEl.getAttribute("data-open")==="true")renderModalBody(m,g);});
 }
 document.addEventListener("click",(e)=>{
 let cmdItem=e.target.closest(".cmd-item[data-game-id]");
@@ -241,67 +247,22 @@ e.preventDefault();
 }
 document.addEventListener("wheel", lockScroll, { passive: false });
 document.addEventListener("touchmove", lockScroll, { passive: false });
-if (finePointer.matches && !reducedMotion.matches){
-document.addEventListener("pointermove",(e)=>{
-let card=e.target.closest(".game-card");
-if (!card) return;
+if(finePointer.matches&&!reducedMotion.matches){
+document.addEventListener("pointermove",e=>{
+let card=e.target.closest(".game-card");if(!card)return;
 let r=card.getBoundingClientRect();
-card.style.setProperty("--mx",((e.clientX - r.left) / r.width) * 100 + "%");
-card.style.setProperty("--my",((e.clientY - r.top) / r.height) * 100 + "%");
-}, { passive: true });
+card.style.setProperty("--mx",((e.clientX-r.left)/r.width)*100+"%");
+card.style.setProperty("--my",((e.clientY-r.top)/r.height)*100+"%");
+},{passive:true});
 }
-function escapeHtml(str){
-return String(str)
-.replace(/&/g, "&amp;")
-.replace(/</g, "&lt;")
-.replace(/>/g, "&gt;")
-.replace(/"/g, "&quot;");
-}
-window.VITB_ESCAPE = escapeHtml;
-window.VITB_RENDER_CARD = function (game){
-let tone=window.VITB_HASH_COVER(game.title);
-let isBundle=game.category === "bundles" || Boolean(game.bundleCount);
-let coverClass=isBundle ? "game-cover game-cover--bundle" : "game-cover";
-let topLeft=isBundle ? game.bundleCount + " GAMES" : (game.genre[0] || game.category).toUpperCase();
-let perTitle=isBundle ? (game.bundleCount > 5 ? 150 : Math.round(600 / game.bundleCount)) : null;
-let descHtml=game.desc
-? '<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">' + escapeHtml(game.desc) + "</p>"
-: "";
-let includesHtml=isBundle && game.includes
-? '<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> ' +
-game.includes.map(escapeHtml).join(" · ") +
-"</p>"
-: "";
-let priceLineHtml=isBundle
-? '<div class="card-meta"><span>' + game.bundleCount + ' titles</span><span>' + (game.bundleCount > 5 ? '₹150 / game' : '~₹' + perTitle + ' / title') + '</span></div>'
-: '<div class="genre-row">' + game.genre.slice(0, 2).map((g)=>'<span class="chip">' + escapeHtml(g) + "</span>").join("") + "</div>";
-let coverHtml=game.cover
-? '<div class="' + coverClass + ' game-cover--img"><img src="' + escapeHtml(game.cover) + '" alt="' + escapeHtml(game.title) + '" loading="lazy" decoding="async"></div>'
-: '<div class="' + coverClass + '" style="--cover-bg:' + tone.bg + ";--cover-fg:" + tone.fg + ';">' +
-'<svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg>' +
-'<div class="game-cover-top"><span>' + escapeHtml(topLeft) + "</span><span>" + game.year + "</span></div>" +
-'<div class="game-cover-title">' + escapeHtml(game.title) + "</div>" +
-"</div>";
-return (
-'<article class="game-card-slot" data-id="' + escapeHtml(game.id) + '">' +
-'<div class="game-card' + ((game.id==="p-77"||game.id==="l-26")?" game-card--gtavi":"") + '">' +
-coverHtml +
-'<div class="stack-sm" style="flex:1;">' +
-'<h2 class="card-title">' + escapeHtml(game.title) + "</h2>" +
-descHtml +
-includesHtml +
-priceLineHtml +
-'<div class="card-meta mt-auto" style="padding-block-start:0.375rem;">' +
-'<span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Ready to play</span>' +
-"<span>" + game.year + "</span>" +
-"</div>" +
-'<a class="btn btn--surface" style="width:100%;" href="' + window.VITB_WA_URL(game.title) + '" target="_blank" rel="noopener">' +
-'<span>Order on WhatsApp</span>' +
-'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>' +
-"</a>" +
-"</div>" +
-"</div>" +
-"</article>"
-);
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+window.VITB_ESCAPE=escapeHtml;
+window.VITB_RENDER_CARD=function(game){
+let tone=window.VITB_HASH_COVER(game.title),isB=game.category==="bundles"||Boolean(game.bundleCount),coverClass=isB?"game-cover game-cover--bundle":"game-cover",topLeft=isB?game.bundleCount+" GAMES":(game.genre[0]||game.category).toUpperCase(),perTitle=isB?(game.bundleCount>5?150:Math.round(600/game.bundleCount)):null;
+let descHtml=game.desc?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">'+escapeHtml(game.desc)+"</p>":"";
+let includesHtml=isB&&game.includes?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> '+game.includes.map(escapeHtml).join(" · ")+"</p>":"";
+let priceLineHtml=isB?'<div class="card-meta"><span>'+game.bundleCount+' titles</span><span>'+(game.bundleCount>5?'₹150 / game':'~₹'+perTitle+' / title')+'</span></div>':'<div class="genre-row">'+game.genre.slice(0,2).map(g=>'<span class="chip">'+escapeHtml(g)+"</span>").join("")+"</div>";
+let coverHtml=game.cover?'<div class="'+coverClass+' game-cover--img"><img src="'+escapeHtml(game.cover)+'" alt="'+escapeHtml(game.title)+'" loading="lazy" decoding="async"></div>':'<div class="'+coverClass+'" style="--cover-bg:'+tone.bg+";--cover-fg:"+tone.fg+';"><svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg><div class="game-cover-top"><span>'+escapeHtml(topLeft)+"</span><span>"+game.year+'</span></div><div class="game-cover-title">'+escapeHtml(game.title)+"</div></div>";
+return('<article class="game-card-slot" data-id="'+escapeHtml(game.id)+'"><div class="game-card'+((game.id==="p-77"||game.id==="l-26")?" game-card--gtavi":"")+'">'+coverHtml+'<div class="stack-sm" style="flex:1;"><h2 class="card-title">'+escapeHtml(game.title)+"</h2>"+descHtml+includesHtml+priceLineHtml+'<div class="card-meta mt-auto" style="padding-block-start:0.375rem;"><span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Ready to play</span><span>'+game.year+'</span></div><a class="btn btn--surface" style="width:100%;" href="'+window.VITB_WA_URL(game.title)+'" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></article>');
 };
 })();
