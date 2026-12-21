@@ -1155,6 +1155,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
     gap: 1.25rem;
+    padding: 10px 4px;
+    margin: -10px -4px;
     content-visibility: auto;
     contain-intrinsic-size: auto 420px;
   }
