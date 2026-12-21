@@ -197,7 +197,7 @@ modalEl.setAttribute("aria-hidden","true");
 }
 function renderModalBody(m,g){
 let isB=Boolean(g.bundleCount),perTitle=isB?(g.bundleCount>5?150:Math.round(600/g.bundleCount)):null;
-let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"On request"})[g.category]||"Ready";
+let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"Up to ₹250"})[g.category]||"Ready";
 let det=(detailsCache&&detailsCache[g.id])||null;
 let sz=det?det[0]:"—",story=det?det[1]:(g.desc||"");
 let cov=g.cover?'<img class="modal-cover'+(isB?" modal-cover--bundle":"")+'" src="'+escapeHtml(g.cover)+'" alt="'+escapeHtml(g.title)+'">':"";
