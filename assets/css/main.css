@@ -1687,14 +1687,32 @@
   }
 
   html.theme-winter[data-theme="light"] {
-    --bg: #f3f7fc;
-    --surface: #ffffff;
-    --surface-raised: #e6eff8;
-    --border: rgba(20, 62, 105, 0.14);
-    --border-strong: rgba(20, 62, 105, 0.28);
+    --bg: #e7f0fa;
+    --surface: #f0f6fd;
+    --surface-raised: #dce9f7;
+    --border: rgba(25, 84, 145, 0.16);
+    --border-strong: rgba(25, 84, 145, 0.3);
     --text: #101d2c;
     --text-muted: #4b617a;
     --accent: #0f76b8;
+  }
+
+  html.theme-winter[data-theme="light"] body {
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(120, 195, 250, 0.24), transparent 70%),
+      radial-gradient(700px 420px at 88% 0%, rgba(155, 215, 255, 0.18), transparent 65%);
+  }
+
+  html.theme-winter .bento-tile,
+  html.theme-winter .trust-strip {
+    border-width: 1.5px;
+    border-color: rgba(225, 244, 255, 0.28);
+  }
+
+  html.theme-winter[data-theme="light"] .bento-tile,
+  html.theme-winter[data-theme="light"] .trust-strip {
+    border-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 2px 14px -4px rgba(32, 95, 165, 0.12);
   }
 
   html.theme-winter[data-theme="light"] .price-sale {

@@ -249,27 +249,29 @@
     w = cvs.width = window.innerWidth;
     h = cvs.height = window.innerHeight;
   }, { passive: true });
-  const flakes = Array.from({ length: 52 }, () => ({
+  const flakes = Array.from({ length: 58 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: Math.random() * 2.2 + 0.9,
+    r: Math.random() * 2.8 + 1.6,
     vy: Math.random() * 0.75 + 0.35,
     vx: Math.random() * 0.5 - 0.25,
-    a: Math.random() * 0.45 + 0.25
+    a: Math.random() * 0.35 + 0.55
   }));
   (function tick() {
     ctx.clearRect(0, 0, w, h);
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    ctx.shadowBlur = isLight ? 4 : 3;
+    ctx.shadowColor = isLight ? "rgba(110, 175, 230, 0.55)" : "rgba(255, 255, 255, 0.45)";
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.y += f.vy;
       f.x += f.vx + Math.sin(f.y * 0.014) * 0.28;
-      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-      if (f.x > w + 4) f.x = -4;
-      if (f.x < -4) f.x = w + 4;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      if (f.x > w + 6) f.x = -6;
+      if (f.x < -6) f.x = w + 6;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = isLight ? `rgba(110,175,225,${f.a})` : `rgba(220,242,255,${f.a})`;
+      ctx.fillStyle = isLight ? `rgba(255,255,255,${Math.min(0.95, f.a + 0.15)})` : `rgba(248,252,255,${f.a})`;
       ctx.fill();
     }
     requestAnimationFrame(tick);
