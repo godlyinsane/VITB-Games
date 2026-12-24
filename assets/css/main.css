@@ -1785,9 +1785,9 @@
 
   .winter-banner {
     background: linear-gradient(90deg, rgba(22, 22, 20, 0.98), rgba(30, 28, 26, 0.98), rgba(22, 22, 20, 0.98));
-    border-block-end: 1px solid var(--border);
+    border-block-end: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.55);
-    color: var(--text);
+    color: #f3f0e8;
     padding-block: 0.78rem;
     font-size: 0.95rem;
   }
