@@ -53,7 +53,7 @@
       '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
       "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
       "</div>" +
-      '<span class="mono winter-banner-timer">' + timerTxt + "</span>" +
+      '<span class="winter-banner-timer">' + timerTxt + "</span>" +
       "</div>";
     header.insertAdjacentElement("afterend", bar);
   }

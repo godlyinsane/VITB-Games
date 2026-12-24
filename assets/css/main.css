@@ -1816,10 +1816,9 @@
     background: linear-gradient(135deg, rgba(232, 68, 28, 0.28), rgba(245, 196, 81, 0.24));
     border: 1px solid rgba(245, 196, 81, 0.48);
     color: #ffe29a;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .winter-ico {
