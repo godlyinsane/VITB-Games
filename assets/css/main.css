@@ -1849,6 +1849,36 @@
     color: #ff8c6e;
   }
 
+  @media (max-width: 760px) {
+    .winter-banner {
+      padding-block: 0.6rem;
+    }
+    .winter-banner-inner {
+      gap: 0.35rem 0.25rem;
+    }
+    .winter-banner-main {
+      display: contents;
+    }
+    .winter-badge {
+      order: 1;
+      font-size: 0.55rem;
+      padding: 0.15rem 0.42rem;
+      letter-spacing: 0.01em;
+    }
+    .winter-banner-timer {
+      order: 2;
+      margin-inline-start: auto;
+      font-size: 0.625rem;
+      white-space: nowrap;
+    }
+    .winter-banner-main > span:last-child {
+      order: 3;
+      flex: 1 0 100%;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+  }
+
   .theme-winter .winter-banner-timer {
     color: #96dcff;
   }
