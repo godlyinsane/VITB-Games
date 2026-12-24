@@ -75,10 +75,11 @@
     '<circle cx="12" cy="18.2" r="2" fill="#d98a1e"/>' +
     "</svg>";
 
-  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (clean text, live time-left countdown)
+  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (reuse pre-painted bar if present)
   const header = document.querySelector(".site-header");
-  if (header) {
-    const bar = document.createElement("div");
+  let bar = document.querySelector(".winter-banner");
+  if (!bar && header) {
+    bar = document.createElement("div");
     bar.className = "winter-banner";
     bar.innerHTML =
       '<div class="container winter-banner-inner">' +
@@ -89,6 +90,8 @@
       '<span class="winter-banner-timer"></span>' +
       "</div>";
     header.insertAdjacentElement("afterend", bar);
+  }
+  if (bar) {
     const timerEl = bar.querySelector(".winter-banner-timer");
     const updateTimer = () => {
       const diff = Math.max(0, END - Date.now());
