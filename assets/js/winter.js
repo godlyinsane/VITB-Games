@@ -200,7 +200,7 @@
 
   const footerInner = document.querySelector(".footer-inner p");
   if (footerInner) {
-    footerInner.innerHTML = "Happy Holidays from VITB Games · Winter Sale ends Jan 2, 12:00 AM";
+    footerInner.innerHTML = "Merry Christmas and Happy Holidays!<br>Winter sale ends Jan 2, 12:00 AM";
   }
 
   // 4. Apply strikethrough original + 15% off prices on Homepage & Pricing page
@@ -227,14 +227,6 @@
     const sale = Math.round(orig * 0.85);
     el.innerHTML = '<s class="price-old" style="font-size:0.5em;vertical-align:middle;">₹' + orig + '</s> ₹' + sale;
   });
-
-  const pricingSub = document.querySelector("main .section .stack-lg > div:first-child p:last-child");
-  if (pricingSub && location.pathname.includes("/pricing")) {
-    const note = document.createElement("p");
-    note.className = "winter-demand-note";
-    note.innerHTML = ICO_TREE + " Christmas &amp; Winter Sale active: 15% off all tiers automatically + " + ICO_BELL + " up to 50% off selected titles on demand via WhatsApp.";
-    pricingSub.insertAdjacentElement("afterend", note);
-  }
 
   // 5. Lightweight snowfall canvas
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

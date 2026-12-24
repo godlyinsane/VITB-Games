@@ -1791,6 +1791,12 @@
     opacity: 0.94;
   }
 
+  @media (min-width: 761px) {
+    html.theme-winter .footer-inner {
+      padding-inline-end: clamp(96px, 10vw, 152px);
+    }
+  }
+
   .winter-corner--bl {
     bottom: -4px;
     left: 6px;
@@ -1910,14 +1916,14 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    margin-inline-start: 0.75rem;
+    margin-block-start: 0.45rem;
+    margin-inline-start: 0;
     padding: 0.22rem 0.65rem;
     border-radius: 999px;
     background: rgba(94, 194, 242, 0.14);
     border: 1px solid rgba(136, 210, 255, 0.32);
     color: #9ee0ff;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     vertical-align: middle;
   }
 

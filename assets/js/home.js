@@ -14,7 +14,7 @@ tile.innerHTML='<img class="stack-tile-img" src="'+g.cover+'" alt="" loading="ea
 const rotator=document.getElementById("hero-rotator");
 if(rotator&&!reducedMotion){
 const total=games.length||79,latest=games.filter(g=>g.category==="latest").length||22,bundles=games.filter(g=>g.category==="bundles").length||21;
-const lines=[total+" curated PC titles · "+latest+" latest releases",bundles+" multi-game bundles · up to ₹600","VIT Bhopal campus-only · zero Wi-Fi downloads"];
+const lines=[total+" curated PC titles · "+latest+" latest releases",bundles+" multi-game bundles · up to ₹800","VIT Bhopal campus-only · zero Wi-Fi downloads"];
 let idx=0;
 setInterval(()=>{rotator.classList.add("is-swapping");setTimeout(()=>{idx=(idx+1)%lines.length;rotator.textContent=lines[idx];rotator.classList.remove("is-swapping");},260);},3400);
 }

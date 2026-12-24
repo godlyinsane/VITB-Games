@@ -166,9 +166,10 @@ modalEl=document.createElement("div");modalEl.className="game-modal-backdrop";mo
 document.body.appendChild(modalEl);modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest("[data-modal-close]"))closeGameModal();});return modalEl;
 }
 function closeGameModal(){if(modalEl){modalEl.setAttribute("data-open","false");modalEl.setAttribute("aria-hidden","true");}}
+function bundlePrice(g){let m=g.id.match(/^b-(\d+)$/),c=m?"e..ebebcggbabcbba8a44bca6ccbccbbb8gggg9"[+m[1]-1]:"";return c&&c!=="."?parseInt(c,36)*50:0;}
 function renderModalBody(m,g){
-let isB=Boolean(g.bundleCount),perTitle=isB?(g.bundleCount>5?150:Math.round(600/g.bundleCount)):null;
-let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"Up to ₹250"})[g.category]||"Ready";
+let isB=Boolean(g.bundleCount),bp=isB?bundlePrice(g):0,perTitle=isB?(bp?Math.round(bp/g.bundleCount):(g.bundleCount>5?150:Math.round(800/g.bundleCount))):null;
+let tier=isB?(bp?"₹"+bp:(g.bundleCount>5?"₹150 / game":"Up to ₹800 (~₹"+perTitle+"/title)")):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"Up to ₹250"})[g.category]||"Ready";
 if(window.VITB_SALE)tier=window.VITB_SALE(tier);
 let det=(detailsCache&&detailsCache[g.id])||null;
 let sz=det?det[0]:"—",story=det?det[1]:(g.desc||"");
@@ -222,13 +223,13 @@ card.style.setProperty("--my",((e.clientY-r.top)/r.height)*100+"%");
 }
 function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 window.VITB_ESCAPE=escapeHtml;
-window.VITB_RENDER_CARD=function(game){
-let tone=window.VITB_HASH_COVER(game.title),isB=game.category==="bundles"||Boolean(game.bundleCount),coverClass=isB?"game-cover game-cover--bundle":"game-cover",topLeft=isB?game.bundleCount+" GAMES":(game.genre[0]||game.category).toUpperCase(),perTitle=isB?(game.bundleCount>5?150:Math.round(600/game.bundleCount)):null;
-let descHtml=game.desc?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">'+escapeHtml(game.desc)+"</p>":"";
-let includesHtml=isB&&game.includes?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> '+game.includes.map(escapeHtml).join(" · ")+"</p>":"";
-let bTxt=isB?(game.bundleCount>5?'₹150 / game':'~₹'+perTitle+' / title'):"";
-let priceLineHtml=isB?'<div class="card-meta"><span>'+game.bundleCount+' titles</span><span>'+(window.VITB_SALE?window.VITB_SALE(bTxt):bTxt)+'</span></div>':'<div class="genre-row">'+game.genre.slice(0,2).map(g=>'<span class="chip">'+escapeHtml(g)+"</span>").join("")+"</div>";
-let coverHtml=game.cover?'<div class="'+coverClass+' game-cover--img"><img src="'+escapeHtml(game.cover)+'" alt="'+escapeHtml(game.title)+'" loading="lazy" decoding="async"></div>':'<div class="'+coverClass+'" style="--cover-bg:'+tone.bg+";--cover-fg:"+tone.fg+';"><svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg><div class="game-cover-top"><span>'+escapeHtml(topLeft)+"</span><span>"+game.year+'</span></div><div class="game-cover-title">'+escapeHtml(game.title)+"</div></div>";
-return('<article class="game-card-slot" data-id="'+escapeHtml(game.id)+'"><div class="game-card'+((game.id==="p-77"||game.id==="l-26")?" game-card--gtavi":"")+'">'+coverHtml+'<div class="stack-sm" style="flex:1;"><h2 class="card-title">'+escapeHtml(game.title)+"</h2>"+descHtml+includesHtml+priceLineHtml+'<div class="card-meta mt-auto" style="padding-block-start:0.375rem;"><span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Ready to play</span><span>'+game.year+'</span></div><a class="btn btn--surface" style="width:100%;" href="'+window.VITB_WA_URL(game.title)+'" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></article>');
+window.VITB_RENDER_CARD=function(g){
+let tone=window.VITB_HASH_COVER(g.title),isB=g.category==="bundles"||Boolean(g.bundleCount),cc=isB?"game-cover game-cover--bundle":"game-cover",tl=isB?g.bundleCount+" GAMES":(g.genre[0]||g.category).toUpperCase(),bp=isB?bundlePrice(g):0,pt=isB?(g.bundleCount>5?150:Math.round(800/g.bundleCount)):0;
+let dh=g.desc?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">'+escapeHtml(g.desc)+"</p>":"";
+let ih=isB&&g.includes?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> '+g.includes.map(escapeHtml).join(" · ")+"</p>":"";
+let bt=isB?(bp?"₹"+bp:(g.bundleCount>5?"₹150 / game":"~₹"+pt+" / title")):"";
+let pl=isB?'<div class="card-meta"><span>'+g.bundleCount+' titles</span><span>'+(window.VITB_SALE?window.VITB_SALE(bt):bt)+'</span></div>':'<div class="genre-row">'+g.genre.slice(0,2).map(x=>'<span class="chip">'+escapeHtml(x)+"</span>").join("")+"</div>";
+let ch=g.cover?'<div class="'+cc+' game-cover--img"><img src="'+escapeHtml(g.cover)+'" alt="'+escapeHtml(g.title)+'" loading="lazy" decoding="async"></div>':'<div class="'+cc+'" style="--cover-bg:'+tone.bg+";--cover-fg:"+tone.fg+';"><svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg><div class="game-cover-top"><span>'+escapeHtml(tl)+"</span><span>"+g.year+'</span></div><div class="game-cover-title">'+escapeHtml(g.title)+"</div></div>";
+return '<article class="game-card-slot" data-id="'+escapeHtml(g.id)+'"><div class="game-card'+((g.id==="p-77"||g.id==="l-26")?" game-card--gtavi":"")+'">'+ch+'<div class="stack-sm" style="flex:1;"><h2 class="card-title">'+escapeHtml(g.title)+"</h2>"+dh+ih+pl+'<div class="card-meta mt-auto" style="padding-block-start:0.375rem;"><span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Ready to play</span><span>'+g.year+'</span></div><a class="btn btn--surface" style="width:100%;" href="'+window.VITB_WA_URL(g.title)+'" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></article>';
 };
 })();
