@@ -192,15 +192,7 @@
     document.body.appendChild(wrap);
   });
 
-  // 3. Clean festive text accents on Shelf Headers and Footer (no icons/emotes on top bars)
-  const pageHeader = document.querySelector("main > section:first-child .eyebrow");
-  if (pageHeader && !pageHeader.closest(".hero")) {
-    const tag = document.createElement("span");
-    tag.className = "winter-shelf-pill";
-    tag.textContent = "15% OFF Winter Sale · Up to 50% OFF on demand";
-    pageHeader.insertAdjacentElement("afterend", tag);
-  }
-
+  // 3. Festive footer greeting
   const footerInner = document.querySelector(".footer-inner p");
   if (footerInner) {
     footerInner.innerHTML = "Merry Christmas and Happy Holidays!<br>Winter sale ends Jan 2, 12:00 AM";

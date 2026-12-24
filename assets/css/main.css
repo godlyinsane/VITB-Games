@@ -1719,18 +1719,6 @@
     color: #0f76b8;
   }
 
-  html.theme-winter[data-theme="light"] .winter-shelf-pill {
-    background: rgba(15, 118, 184, 0.1);
-    border-color: rgba(15, 118, 184, 0.28);
-    color: #0f5f94;
-  }
-
-  html.theme-winter[data-theme="light"] .winter-demand-note {
-    background: rgba(15, 118, 184, 0.08);
-    border-color: rgba(15, 118, 184, 0.28);
-    color: #103b5c;
-  }
-
   html.theme-winter body {
     background-image:
       radial-gradient(900px 500px at 15% -10%, rgba(94, 194, 242, 0.14), transparent 70%),
@@ -1924,21 +1912,6 @@
     display: inline-flex;
     align-items: center;
     color: #4cd48a;
-  }
-
-  .winter-shelf-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-block-start: 0.45rem;
-    margin-inline-start: 0;
-    padding: 0.22rem 0.65rem;
-    border-radius: 999px;
-    background: rgba(94, 194, 242, 0.14);
-    border: 1px solid rgba(136, 210, 255, 0.32);
-    color: #9ee0ff;
-    font-size: 0.75rem;
-    vertical-align: middle;
   }
 
   .price-old {
