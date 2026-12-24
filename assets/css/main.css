@@ -1784,12 +1784,19 @@
   }
 
   .winter-banner {
+    background: linear-gradient(90deg, rgba(22, 22, 20, 0.98), rgba(30, 28, 26, 0.98), rgba(22, 22, 20, 0.98));
+    border-block-end: 1px solid var(--border);
+    box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.55);
+    color: var(--text);
+    padding-block: 0.78rem;
+    font-size: 0.95rem;
+  }
+
+  .theme-winter .winter-banner {
     background: linear-gradient(90deg, rgba(19, 42, 66, 0.97), rgba(26, 36, 56, 0.97), rgba(18, 44, 58, 0.97));
     border-block-end: 1.5px solid rgba(136, 210, 255, 0.32);
     box-shadow: 0 6px 24px -8px rgba(94, 194, 242, 0.28);
     color: #eef7ff;
-    padding-block: 0.78rem;
-    font-size: 0.95rem;
   }
 
   .winter-banner-inner {
@@ -1813,12 +1820,18 @@
     gap: 0.4rem;
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, rgba(232, 68, 28, 0.28), rgba(245, 196, 81, 0.24));
-    border: 1px solid rgba(245, 196, 81, 0.48);
-    color: #ffe29a;
+    background: rgba(232, 68, 28, 0.16);
+    border: 1px solid rgba(232, 68, 28, 0.48);
+    color: #ff8c6e;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
+  }
+
+  .theme-winter .winter-badge {
+    background: linear-gradient(135deg, rgba(232, 68, 28, 0.28), rgba(245, 196, 81, 0.24));
+    border-color: rgba(245, 196, 81, 0.48);
+    color: #ffe29a;
   }
 
   .winter-ico {
@@ -1833,6 +1846,10 @@
     align-items: center;
     gap: 0.35rem;
     font-size: 0.8125rem;
+    color: #ff8c6e;
+  }
+
+  .theme-winter .winter-banner-timer {
     color: #96dcff;
   }
 
