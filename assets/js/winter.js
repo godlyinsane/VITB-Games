@@ -38,7 +38,7 @@
     '<circle cx="12" cy="18.2" r="2" fill="#d98a1e"/>' +
     "</svg>";
 
-  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (no emotes)
+  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (clean text, no icons/emotes)
   const header = document.querySelector(".site-header");
   if (header) {
     const bar = document.createElement("div");
@@ -50,10 +50,10 @@
     bar.innerHTML =
       '<div class="container winter-banner-inner">' +
       '<div class="winter-banner-main">' +
-      '<span class="winter-badge">' + ICO_TREE + " CHRISTMAS &amp; NEW YEAR SALE</span>" +
-      "<span>" + ICO_BELL + " <strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
+      '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
+      "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
       "</div>" +
-      '<span class="mono winter-banner-timer">' + ICO_TREE + " " + timerTxt + "</span>" +
+      '<span class="mono winter-banner-timer">' + timerTxt + "</span>" +
       "</div>";
     header.insertAdjacentElement("afterend", bar);
   }
@@ -144,15 +144,7 @@
     document.body.appendChild(wrap);
   });
 
-  // 3. Clean festive SVG accents on Brand, Hero, Shelf Headers, and Footer (zero emotes)
-  document.querySelectorAll(".brand").forEach((b) => {
-    const icon = document.createElement("span");
-    icon.className = "winter-ornament";
-    icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = ICO_TREE;
-    b.appendChild(icon);
-  });
-
+  // 3. Clean festive text accents on Hero, Shelf Headers, and Footer (no icons/emotes on top bars)
   const heroEyebrow = document.querySelector(".hero .eyebrow");
   if (heroEyebrow) {
     heroEyebrow.innerHTML = "VIT Bhopal · Christmas &amp; Winter Sale";
@@ -162,7 +154,7 @@
   if (pageHeader && !pageHeader.closest(".hero")) {
     const tag = document.createElement("span");
     tag.className = "winter-shelf-pill";
-    tag.innerHTML = ICO_BELL + " 15% OFF Winter Sale · Up to 50% OFF on demand";
+    tag.textContent = "15% OFF Winter Sale · Up to 50% OFF on demand";
     pageHeader.insertAdjacentElement("afterend", tag);
   }
 
