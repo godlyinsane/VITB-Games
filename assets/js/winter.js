@@ -260,8 +260,8 @@
   (function tick() {
     ctx.clearRect(0, 0, w, h);
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    ctx.shadowBlur = isLight ? 4 : 3;
-    ctx.shadowColor = isLight ? "rgba(110, 175, 230, 0.55)" : "rgba(255, 255, 255, 0.45)";
+    ctx.lineWidth = isLight ? 0.8 : 0.45;
+    ctx.strokeStyle = isLight ? "rgba(15, 25, 38, 0.42)" : "rgba(8, 14, 22, 0.35)";
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.y += f.vy;
@@ -271,8 +271,9 @@
       if (f.x < -6) f.x = w + 6;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = isLight ? `rgba(255,255,255,${Math.min(0.95, f.a + 0.15)})` : `rgba(248,252,255,${f.a})`;
+      ctx.fillStyle = isLight ? `rgba(255,255,255,${Math.min(0.96, f.a + 0.18)})` : `rgba(248,252,255,${f.a})`;
       ctx.fill();
+      ctx.stroke();
     }
     requestAnimationFrame(tick);
   })();
