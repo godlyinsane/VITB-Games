@@ -18,6 +18,7 @@ window.VITB_GAMES = [
 ["ps-14","Uncharted 2: Among Thieves","s",[A,V],2009,"Train-wreck set pieces and the hunt for Shambhala."],
 ["ps-15","Uncharted 3: Drake's Deception","s",[A,V],2011,"Desert survival and the lost city of Ubar."],
 ["ps-17","Bloodborne","s",[A,R],2015,"Gothic trick-weapon combat through cursed Yharnam."],
+["ps-18","The Legend of Zelda: Ocarina of Time","s",[V,A],1998,"Link’s timeless journey across Hyrule to stop Ganondorf."],
 ["l-01","Forza Horizon 6","l",[C,O],2026,"Next-gen open-world Horizon Festival racing."],
 ["l-02","Assassin's Creed IV: Black Flag – Resynced","l",[A,O],2026,"Modernized Caribbean piracy, naval battles, and stealth."],
 ["l-03","007 First Light","l",[A,E],2026,"James Bond origin story with espionage and gadgets."],

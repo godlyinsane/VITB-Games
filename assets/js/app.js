@@ -172,29 +172,13 @@ setSheet(false);
 }
 });
 let modalEl=null,detailsCache=null,detailsReq=null;
-function loadDetails(){
-if(detailsCache)return Promise.resolve(detailsCache);
-if(!detailsReq)detailsReq=fetch("/assets/data/details.json").then(r=>r.ok?r.json():{}).then(d=>(detailsCache=d)).catch(()=>({}));
-return detailsReq;
-}
+function loadDetails(){return detailsCache?Promise.resolve(detailsCache):(detailsReq||(detailsReq=fetch("/assets/data/details.json").then(r=>r.ok?r.json():{}).then(d=>(detailsCache=d)).catch(()=>({}))));}
 function ensureModal(){
 if(modalEl)return modalEl;
-modalEl=document.createElement("div");
-modalEl.className="game-modal-backdrop";
-modalEl.setAttribute("data-open","false");
-modalEl.setAttribute("aria-hidden","true");
-modalEl.setAttribute("role","dialog");
-modalEl.setAttribute("aria-modal","true");
-modalEl.innerHTML='<div class="game-modal" id="game-modal-card"></div>';
-document.body.appendChild(modalEl);
-modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest("[data-modal-close]"))closeGameModal();});
-return modalEl;
+modalEl=document.createElement("div");modalEl.className="game-modal-backdrop";modalEl.setAttribute("data-open","false");modalEl.setAttribute("aria-hidden","true");modalEl.setAttribute("role","dialog");modalEl.setAttribute("aria-modal","true");modalEl.innerHTML='<div class="game-modal" id="game-modal-card"></div>';
+document.body.appendChild(modalEl);modalEl.addEventListener("click",e=>{if(e.target===modalEl||e.target.closest("[data-modal-close]"))closeGameModal();});return modalEl;
 }
-function closeGameModal(){
-if(!modalEl)return;
-modalEl.setAttribute("data-open","false");
-modalEl.setAttribute("aria-hidden","true");
-}
+function closeGameModal(){if(modalEl){modalEl.setAttribute("data-open","false");modalEl.setAttribute("aria-hidden","true");}}
 function renderModalBody(m,g){
 let isB=Boolean(g.bundleCount),perTitle=isB?(g.bundleCount>5?150:Math.round(600/g.bundleCount)):null;
 let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"Up to ₹250"})[g.category]||"Ready";

@@ -7,7 +7,7 @@ while(picks.length<stackTiles.length&&pool.length)picks.push(pool.splice(Math.fl
 stackTiles.forEach((tile,i)=>{
 const g=picks[i];if(!g)return;
 tile.classList.add("stack-tile--img");tile.removeAttribute("style");
-const tag=g.bundleCount?g.bundleCount+" GAMES":g.category.replace("ps-exclusives","PS EXCLUSIVE").toUpperCase();
+const tag=g.bundleCount?g.bundleCount+" GAMES":g.category.replace("ps-exclusives","NINTENDO / PS").toUpperCase();
 tile.innerHTML='<img class="stack-tile-img" src="'+g.cover+'" alt="" loading="eager" decoding="async"><div class="card-meta" style="color:inherit;opacity:0.9;"><span>'+tag+"</span><span>"+g.year+'</span></div><div class="stack-tile-title">'+window.VITB_ESCAPE(g.title)+"</div>";
 });
 }
