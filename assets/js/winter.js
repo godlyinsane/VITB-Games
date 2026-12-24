@@ -3,10 +3,14 @@
   const START = Date.parse("2026-12-25T00:00:00+05:30");
   const END = Date.parse("2027-01-02T00:00:00+05:30");
   const q = new URLSearchParams(location.search);
-  const preview = q.get("winter") === "1" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const forcePre = q.get("winter") === "pre";
+  const preview = !forcePre && (q.get("winter") === "1" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
   const forceOff = q.get("winter") === "0";
   const now = Date.now();
-  const active = !forceOff && (preview || (now >= START && now < END));
+  const inWindow = now >= START && now < END;
+  const active = !forceOff && (preview || inWindow);
+  const isHome = location.pathname === "/" || location.pathname === "/index.html";
+  const preSale = !forceOff && !active && (forcePre || (now < START && isHome));
 
   window.VITB_WINTER = active;
   window.VITB_SALE = function (txt) {
@@ -19,6 +23,39 @@
     } else if (now >= START && now < END && END - now < 86400000 * 9) {
       setTimeout(() => location.reload(), END - now + 200);
     }
+  }
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  // Pre-sale teaser ribbon on live main page before Dec 25 12:00 AM IST
+  if (preSale) {
+    const header = document.querySelector(".site-header");
+    if (header) {
+      const bar = document.createElement("div");
+      bar.className = "winter-banner";
+      bar.innerHTML =
+        '<div class="container winter-banner-inner">' +
+        '<div class="winter-banner-main">' +
+        '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
+        "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
+        "</div>" +
+        '<span class="winter-banner-timer"></span>' +
+        "</div>";
+      header.insertAdjacentElement("afterend", bar);
+      const timerEl = bar.querySelector(".winter-banner-timer");
+      const updatePre = () => {
+        const diff = Math.max(0, START - Date.now());
+        if (diff === 0 && !forcePre) { location.reload(); return; }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        timerEl.textContent = `Winter sale starts in: ${d > 0 ? d + "d " : ""}${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+      };
+      updatePre();
+      setInterval(updatePre, 1000);
+    }
+    return;
   }
 
   if (!active) return;
@@ -53,9 +90,9 @@
       "</div>";
     header.insertAdjacentElement("afterend", bar);
     const timerEl = bar.querySelector(".winter-banner-timer");
-    const pad = (n) => String(n).padStart(2, "0");
     const updateTimer = () => {
       const diff = Math.max(0, END - Date.now());
+      if (diff === 0 && !preview) { location.reload(); return; }
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
