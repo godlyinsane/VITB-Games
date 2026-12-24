@@ -1837,6 +1837,12 @@
     white-space: nowrap;
   }
 
+  @media (min-width: 601px) {
+    .winter-nowrap {
+      margin-inline-start: -0.38rem;
+    }
+  }
+
   .winter-banner-timer {
     display: inline-flex;
     align-items: center;
