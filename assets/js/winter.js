@@ -259,6 +259,7 @@
   }));
   (function tick() {
     ctx.clearRect(0, 0, w, h);
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
       f.y += f.vy;
@@ -268,7 +269,7 @@
       if (f.x < -4) f.x = w + 4;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, 6.283);
-      ctx.fillStyle = `rgba(220,242,255,${f.a})`;
+      ctx.fillStyle = isLight ? `rgba(110,175,225,${f.a})` : `rgba(220,242,255,${f.a})`;
       ctx.fill();
     }
     requestAnimationFrame(tick);

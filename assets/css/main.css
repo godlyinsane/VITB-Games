@@ -1681,7 +1681,36 @@
     --surface-raised: #162030;
     --border: rgba(186, 224, 255, 0.14);
     --border-strong: rgba(186, 224, 255, 0.28);
+    --text: #f3f6fa;
+    --text-muted: #9eb2c9;
     --accent: #5ec2f2;
+  }
+
+  html.theme-winter[data-theme="light"] {
+    --bg: #f3f7fc;
+    --surface: #ffffff;
+    --surface-raised: #e6eff8;
+    --border: rgba(20, 62, 105, 0.14);
+    --border-strong: rgba(20, 62, 105, 0.28);
+    --text: #101d2c;
+    --text-muted: #4b617a;
+    --accent: #0f76b8;
+  }
+
+  html.theme-winter[data-theme="light"] .price-sale {
+    color: #0f76b8;
+  }
+
+  html.theme-winter[data-theme="light"] .winter-shelf-pill {
+    background: rgba(15, 118, 184, 0.1);
+    border-color: rgba(15, 118, 184, 0.28);
+    color: #0f5f94;
+  }
+
+  html.theme-winter[data-theme="light"] .winter-demand-note {
+    background: rgba(15, 118, 184, 0.08);
+    border-color: rgba(15, 118, 184, 0.28);
+    color: #103b5c;
   }
 
   html.theme-winter body {
