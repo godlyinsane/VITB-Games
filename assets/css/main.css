@@ -1743,7 +1743,7 @@
 
   @media (max-width: 760px) {
     html.theme-winter:not(:has(.winter-banner)) .site-header {
-      margin-block-end: 108px;
+      margin-block-end: 98px;
     }
   }
 
@@ -1851,7 +1851,10 @@
     border-block-end: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.55);
     color: #f3f0e8;
-    padding-block: 0.78rem;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    padding-block: 0.65rem;
     font-size: 0.95rem;
   }
 
@@ -1909,6 +1912,7 @@
     align-items: center;
     gap: 0.35rem;
     font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
     color: #ff8c6e;
   }
 
