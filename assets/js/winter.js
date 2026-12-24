@@ -38,24 +38,32 @@
     '<circle cx="12" cy="18.2" r="2" fill="#d98a1e"/>' +
     "</svg>";
 
-  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (clean text, no icons/emotes)
+  // 1. Bigger festive Christmas & Winter Sale banner below sticky header (clean text, live time-left countdown)
   const header = document.querySelector(".site-header");
   if (header) {
     const bar = document.createElement("div");
     bar.className = "winter-banner";
-    const diff = Math.max(0, END - now);
-    const days = Math.floor(diff / 86400000);
-    const hrs = Math.floor((diff % 86400000) / 3600000);
-    const timerTxt = preview ? "Dec 25 – Jan 1 · Ends Jan 2, 12:00 AM" : `Ends in ${days}d ${hrs}h`;
     bar.innerHTML =
       '<div class="container winter-banner-inner">' +
       '<div class="winter-banner-main">' +
       '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
       "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
       "</div>" +
-      '<span class="winter-banner-timer">' + timerTxt + "</span>" +
+      '<span class="winter-banner-timer"></span>' +
       "</div>";
     header.insertAdjacentElement("afterend", bar);
+    const timerEl = bar.querySelector(".winter-banner-timer");
+    const pad = (n) => String(n).padStart(2, "0");
+    const updateTimer = () => {
+      const diff = Math.max(0, END - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      timerEl.textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s left · Ends Jan 2, 12:00 AM`;
+    };
+    updateTimer();
+    setInterval(updateTimer, 1000);
   }
 
   // 2. Hanging Christmas Bells & Trees SVG Assets in the Website Corners
