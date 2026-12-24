@@ -1,28 +1,15 @@
-(function (){
+(function(){
 "use strict";
-let root=document.documentElement;
-let finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
-let reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-function getEffectiveTheme(){
-let saved=localStorage.getItem("vitb-theme");
-if (saved === "light" || saved === "dark") return saved;
-return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+let root=document.documentElement,finePointer=window.matchMedia("(hover: hover) and (pointer: fine)"),reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+function getEffectiveTheme(){let s=localStorage.getItem("vitb-theme");return s==="light"||s==="dark"?s:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+function applyTheme(t){
+root.setAttribute("data-theme",t);localStorage.setItem("vitb-theme",t);
+document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.setAttribute("aria-pressed",String(t==="dark"));b.setAttribute("aria-label",t==="dark"?"Switch to light mode":"Switch to dark mode");});
 }
-function applyTheme(theme){
-root.setAttribute("data-theme", theme);
-localStorage.setItem("vitb-theme", theme);
-document.querySelectorAll("[data-theme-toggle]").forEach((btn)=>{
-btn.setAttribute("aria-pressed", String(theme === "dark"));
-btn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-});
-}
-document.addEventListener("click",(e)=>{
-let toggle=e.target.closest("[data-theme-toggle]");
-if (!toggle) return;
-let next=getEffectiveTheme() === "dark" ? "light" : "dark";
-if (reducedMotion.matches){
-applyTheme(next);
-return;
+document.addEventListener("click",e=>{
+let toggle=e.target.closest("[data-theme-toggle]");if(!toggle)return;
+let next=getEffectiveTheme()==="dark"?"light":"dark";
+if(reducedMotion.matches){applyTheme(next);return;
 }
 if (document.startViewTransition){
 document.startViewTransition(()=>applyTheme(next));
@@ -182,6 +169,7 @@ function closeGameModal(){if(modalEl){modalEl.setAttribute("data-open","false");
 function renderModalBody(m,g){
 let isB=Boolean(g.bundleCount),perTitle=isB?(g.bundleCount>5?150:Math.round(600/g.bundleCount)):null;
 let tier=isB?(g.bundleCount>5?"₹150 / game":"Up to ₹600 (~₹"+perTitle+"/title)"):({latest:"Up to ₹500",popular:"Up to ₹300",indie:"₹100","ps-exclusives":"Up to ₹250"})[g.category]||"Ready";
+if(window.VITB_SALE)tier=window.VITB_SALE(tier);
 let det=(detailsCache&&detailsCache[g.id])||null;
 let sz=det?det[0]:"—",story=det?det[1]:(g.desc||"");
 let cov=g.cover?'<img class="modal-cover'+(isB?" modal-cover--bundle":"")+'" src="'+escapeHtml(g.cover)+'" alt="'+escapeHtml(g.title)+'">':"";
@@ -211,26 +199,19 @@ let closeBtn=m.querySelector("[data-modal-close]");
 if(closeBtn)closeBtn.focus();
 if(!detailsCache)loadDetails().then(()=>{if(modalEl.getAttribute("data-open")==="true")renderModalBody(m,g);});
 }
-document.addEventListener("click",(e)=>{
+document.addEventListener("click",e=>{
 let cmdItem=e.target.closest(".cmd-item[data-game-id]");
-if (cmdItem){
-closeCmd();
-openGameModal(cmdItem.dataset.gameId);
-return;
-}
-if (e.target.closest("a, button")) return;
+if(cmdItem){closeCmd();openGameModal(cmdItem.dataset.gameId);return;}
+if(e.target.closest("a,button"))return;
 let slot=e.target.closest(".game-card-slot[data-id]");
-if (slot) openGameModal(slot.dataset.id);
+if(slot)openGameModal(slot.dataset.id);
 });
 function lockScroll(e){
-let cmdOpen=cmdBackdrop && cmdBackdrop.getAttribute("data-open") === "true";
-let modOpen=modalEl && modalEl.getAttribute("data-open") === "true";
-if (!cmdOpen && !modOpen) return;
-if (e.target.closest(".cmd-results, .game-modal")) return;
-e.preventDefault();
+let cmdOpen=cmdBackdrop&&cmdBackdrop.getAttribute("data-open")==="true",modOpen=modalEl&&modalEl.getAttribute("data-open")==="true";
+if((cmdOpen||modOpen)&&!e.target.closest(".cmd-results,.game-modal"))e.preventDefault();
 }
-document.addEventListener("wheel", lockScroll, { passive: false });
-document.addEventListener("touchmove", lockScroll, { passive: false });
+document.addEventListener("wheel",lockScroll,{passive:false});
+document.addEventListener("touchmove",lockScroll,{passive:false});
 if(finePointer.matches&&!reducedMotion.matches){
 document.addEventListener("pointermove",e=>{
 let card=e.target.closest(".game-card");if(!card)return;
@@ -245,7 +226,8 @@ window.VITB_RENDER_CARD=function(game){
 let tone=window.VITB_HASH_COVER(game.title),isB=game.category==="bundles"||Boolean(game.bundleCount),coverClass=isB?"game-cover game-cover--bundle":"game-cover",topLeft=isB?game.bundleCount+" GAMES":(game.genre[0]||game.category).toUpperCase(),perTitle=isB?(game.bundleCount>5?150:Math.round(600/game.bundleCount)):null;
 let descHtml=game.desc?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;">'+escapeHtml(game.desc)+"</p>":"";
 let includesHtml=isB&&game.includes?'<p style="font-size:0.875rem;color:var(--text-muted);line-height:1.45;"><strong>Includes:</strong> '+game.includes.map(escapeHtml).join(" · ")+"</p>":"";
-let priceLineHtml=isB?'<div class="card-meta"><span>'+game.bundleCount+' titles</span><span>'+(game.bundleCount>5?'₹150 / game':'~₹'+perTitle+' / title')+'</span></div>':'<div class="genre-row">'+game.genre.slice(0,2).map(g=>'<span class="chip">'+escapeHtml(g)+"</span>").join("")+"</div>";
+let bTxt=isB?(game.bundleCount>5?'₹150 / game':'~₹'+perTitle+' / title'):"";
+let priceLineHtml=isB?'<div class="card-meta"><span>'+game.bundleCount+' titles</span><span>'+(window.VITB_SALE?window.VITB_SALE(bTxt):bTxt)+'</span></div>':'<div class="genre-row">'+game.genre.slice(0,2).map(g=>'<span class="chip">'+escapeHtml(g)+"</span>").join("")+"</div>";
 let coverHtml=game.cover?'<div class="'+coverClass+' game-cover--img"><img src="'+escapeHtml(game.cover)+'" alt="'+escapeHtml(game.title)+'" loading="lazy" decoding="async"></div>':'<div class="'+coverClass+'" style="--cover-bg:'+tone.bg+";--cover-fg:"+tone.fg+';"><svg class="game-cover-grain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#vitb-grain)"/></svg><div class="game-cover-top"><span>'+escapeHtml(topLeft)+"</span><span>"+game.year+'</span></div><div class="game-cover-title">'+escapeHtml(game.title)+"</div></div>";
 return('<article class="game-card-slot" data-id="'+escapeHtml(game.id)+'"><div class="game-card'+((game.id==="p-77"||game.id==="l-26")?" game-card--gtavi":"")+'">'+coverHtml+'<div class="stack-sm" style="flex:1;"><h2 class="card-title">'+escapeHtml(game.title)+"</h2>"+descHtml+includesHtml+priceLineHtml+'<div class="card-meta mt-auto" style="padding-block-start:0.375rem;"><span class="status-ready"><span class="status-dot" aria-hidden="true"></span>Ready to play</span><span>'+game.year+'</span></div><a class="btn btn--surface" style="width:100%;" href="'+window.VITB_WA_URL(game.title)+'" target="_blank" rel="noopener"><span>Order on WhatsApp</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div></article>');
 };

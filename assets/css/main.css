@@ -1673,4 +1673,209 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* Winter & New Year Theme (Dec 25 00:00 – Jan 2 00:00 IST) */
+  html.theme-winter {
+    --bg: #0b1018;
+    --surface: #111824;
+    --surface-raised: #162030;
+    --border: rgba(186, 224, 255, 0.14);
+    --border-strong: rgba(186, 224, 255, 0.28);
+    --accent: #5ec2f2;
+  }
+
+  html.theme-winter body {
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(94, 194, 242, 0.14), transparent 70%),
+      radial-gradient(700px 420px at 88% 0%, rgba(168, 222, 255, 0.09), transparent 65%);
+  }
+
+  .theme-winter .hero {
+    padding-block: clamp(1rem, 2vw, 1.75rem) clamp(1.6rem, 3.2vw, 2.75rem);
+  }
+
+  .theme-winter .hero-title {
+    font-size: clamp(2.55rem, 6.2vw, 4.75rem);
+    margin-block-start: 0.45rem;
+  }
+
+  .theme-winter .hero-sub {
+    margin-block-start: 0.9rem;
+  }
+
+  .theme-winter .hero-ctas {
+    margin-block-start: 1.1rem;
+  }
+
+  .winter-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  .winter-corner {
+    position: fixed;
+    pointer-events: none;
+    z-index: 55;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+
+  .winter-corner--tl {
+    top: 0;
+    left: 0;
+    width: clamp(58px, 5.2vw, 94px);
+    transform-origin: 20% 0%;
+    animation: winterSway 5.5s ease-in-out infinite;
+  }
+
+  .winter-corner--tr {
+    top: 0;
+    right: 0;
+    width: clamp(56px, 5vw, 90px);
+    transform-origin: 80% 0%;
+    animation: winterSway 6.2s ease-in-out infinite reverse;
+  }
+
+  .winter-corner--br {
+    bottom: -4px;
+    right: 6px;
+    width: clamp(84px, 8.5vw, 136px);
+    opacity: 0.94;
+  }
+
+  .winter-corner--bl {
+    bottom: -4px;
+    left: 6px;
+    width: clamp(68px, 6.8vw, 108px);
+    opacity: 0.9;
+  }
+
+  @keyframes winterSway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.8deg); }
+  }
+
+  @media (max-width: 1440px) {
+    .winter-corner--bl {
+      display: none;
+    }
+    .winter-corner--tl,
+    .winter-corner--tr {
+      width: 42px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .winter-corner--tl,
+    .winter-corner--tr {
+      width: 50px;
+    }
+    .winter-corner--br {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .winter-corner--tl,
+    .winter-corner--tr {
+      animation: none;
+    }
+  }
+
+  .winter-banner {
+    background: linear-gradient(90deg, rgba(19, 42, 66, 0.97), rgba(26, 36, 56, 0.97), rgba(18, 44, 58, 0.97));
+    border-block-end: 1.5px solid rgba(136, 210, 255, 0.32);
+    box-shadow: 0 6px 24px -8px rgba(94, 194, 242, 0.28);
+    color: #eef7ff;
+    padding-block: 0.78rem;
+    font-size: 0.95rem;
+  }
+
+  .winter-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.55rem 1.25rem;
+  }
+
+  .winter-banner-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+  }
+
+  .winter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(232, 68, 28, 0.28), rgba(245, 196, 81, 0.24));
+    border: 1px solid rgba(245, 196, 81, 0.48);
+    color: #ffe29a;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .winter-ico {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    vertical-align: -2px;
+  }
+
+  .winter-banner-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: #96dcff;
+  }
+
+  .winter-ornament {
+    display: inline-flex;
+    align-items: center;
+    color: #4cd48a;
+  }
+
+  .winter-shelf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline-start: 0.75rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(94, 194, 242, 0.14);
+    border: 1px solid rgba(136, 210, 255, 0.32);
+    color: #9ee0ff;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    vertical-align: middle;
+  }
+
+  .price-old {
+    color: var(--text-muted);
+    opacity: 0.72;
+    margin-inline-end: 0.25rem;
+  }
+
+  .price-sale {
+    color: #7cd4ff;
+    font-weight: 600;
+  }
+
+  .winter-demand-note {
+    margin-block-start: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(136, 210, 255, 0.28);
+    background: rgba(94, 194, 242, 0.08);
+    color: #cceaff;
+    font-size: 0.875rem;
+  }
 }
