@@ -189,12 +189,7 @@
     document.body.appendChild(wrap);
   });
 
-  // 3. Clean festive text accents on Hero, Shelf Headers, and Footer (no icons/emotes on top bars)
-  const heroEyebrow = document.querySelector(".hero .eyebrow");
-  if (heroEyebrow) {
-    heroEyebrow.innerHTML = "VIT Bhopal · Christmas &amp; Winter Sale";
-  }
-
+  // 3. Clean festive text accents on Shelf Headers and Footer (no icons/emotes on top bars)
   const pageHeader = document.querySelector("main > section:first-child .eyebrow");
   if (pageHeader && !pageHeader.closest(".hero")) {
     const tag = document.createElement("span");
