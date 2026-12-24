@@ -35,9 +35,10 @@
       bar.className = "winter-banner";
       bar.innerHTML =
         '<div class="container winter-banner-inner">' +
+        '<div class="winter-banner-main">' +
         '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
-        '<span class="winter-offer"><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles</span>' +
-        '<span class="winter-nowrap">on-demand</span>' +
+        "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
+        "</div>" +
         '<span class="winter-banner-timer"></span>' +
         "</div>";
       header.insertAdjacentElement("afterend", bar);
@@ -81,9 +82,10 @@
     bar.className = "winter-banner";
     bar.innerHTML =
       '<div class="container winter-banner-inner">' +
+      '<div class="winter-banner-main">' +
       '<span class="winter-badge">CHRISTMAS &amp; NEW YEAR SALE</span>' +
-      '<span class="winter-offer"><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles</span>' +
-      '<span class="winter-nowrap">on-demand</span>' +
+      "<span><strong>15% OFF Everything</strong> · Up to <strong>50% OFF</strong> selected titles on demand</span>" +
+      "</div>" +
       '<span class="winter-banner-timer"></span>' +
       "</div>";
     header.insertAdjacentElement("afterend", bar);
